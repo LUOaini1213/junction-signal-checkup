@@ -2,13 +2,16 @@
 
     python scripts/mutate.py [--limit 6]     断了能接着跑
 
-在 data/work/mutant/ 的副本里改，不动原来的代码。
+在 data/work/mutant/ 的副本里改，不动原来的代码。每次先确认没改坏的副本是全绿的，
+免得别的原因变红也算数。
 """
+import io
 import json
 import re
 import shutil
 import subprocess
 import sys
+import zipfile
 
 from common import RESULTS, ROOT, save
 
@@ -53,6 +56,16 @@ def pytest_run(where):
     return r.returncode, tail, [a or b for a, b in red]
 
 
+def fresh(box, commit):
+    """从某次提交取一份干净的副本。说明里的数按副本自己的 results/ 重写，免得因为变异记录本身变红。"""
+    shutil.rmtree(box, ignore_errors=True)
+    box.mkdir(parents=True)
+    z = subprocess.run(['git', 'archive', '--format=zip', commit], cwd=ROOT, check=True, capture_output=True).stdout
+    zipfile.ZipFile(io.BytesIO(z)).extractall(box)
+    (box / 'results' / 'mutation.json').unlink(missing_ok=True)
+    subprocess.run([sys.executable, 'scripts/update_readme.py'], cwd=box, check=True, capture_output=True)
+
+
 def main(limit=None):
     f = RESULTS / 'mutation.json'
     old = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {'rows': []}
@@ -60,9 +73,15 @@ def main(limit=None):
     done = {(r['file'], r['what']) for r in rows}
     box = ROOT / 'data' / 'work' / 'mutant'
     todo = [m for m in M if (m[0], m[3]) not in done][:limit]
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+    if todo:
+        fresh(box, commit)
+        code, tail, red = pytest_run(box)
+        if code != 0:
+            raise SystemExit(f'没改坏的副本就不是全绿：{tail} {red}')
+        print('没改坏的副本：', tail, flush=True)
     for path, a, b, what in todo:
-        shutil.rmtree(box, ignore_errors=True)
-        shutil.copytree(ROOT, box, ignore=shutil.ignore_patterns('.git', 'raw', 'work', '__pycache__', '.pytest_cache'))
+        fresh(box, commit)
         g = box / path
         src = g.read_text(encoding='utf-8')
         if src.count(a) != 1:
