@@ -1,0 +1,24 @@
+{"id": "hand-01", "question": "麻烦看下亚特兰大 14 街那个口，四点那会儿往北走的是不是老过不完", "tool": "check_junction", "junction": "P14", "period": "P-1600", "direction": "NB", "action": "answer"}
+{"id": "hand-02", "question": "12th 街中午那一刻钟，南进口的灯够使吗", "tool": "check_junction", "junction": "P12", "period": "P-1245", "direction": "NB", "action": "answer"}
+{"id": "hand-03", "question": "洛杉矶主街八点五十那段，哪个方向绿灯最浪费", "tool": "check_junction", "junction": "L3", "period": "L-0845", "direction": null, "action": "answer"}
+{"id": "hand-04", "question": "10 街下午四点的情况说说，重点看从北往南的", "tool": "check_junction", "junction": "P10", "period": "P-1600", "direction": "SB", "action": "answer"}
+{"id": "hand-05", "question": "环球影城路早上 8:35 左转的车是不是排不完", "tool": "check_junction", "junction": "L2", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "hand-06", "question": "你说 11 街中午北向灯有富余，这话怎么来的", "tool": "explain_reason", "junction": "P11", "period": "P-1245", "direction": "NB", "action": "answer"}
+{"id": "hand-07", "question": "斯图尔特街 8 点 50 往北那条，结论是从哪几轮红绿灯看出来的", "tool": "explain_reason", "junction": "L4", "period": "L-0845", "direction": "NB", "action": "answer"}
+{"id": "hand-08", "question": "10 街四点南向为啥只说「说不准」，看了多少车", "tool": "explain_reason", "junction": "P10", "period": "P-1600", "direction": "SB", "action": "answer"}
+{"id": "hand-09", "question": "101 公路出口八点半南向，数据怎么支撑这个结论", "tool": "explain_reason", "junction": "L1", "period": "L-0828", "direction": "SB", "action": "answer"}
+{"id": "hand-10", "question": "12 街下午这个判断靠不靠谱，把根据列出来", "tool": "explain_reason", "junction": "P12", "period": "P-1600", "direction": null, "action": "answer"}
+{"id": "hand-11", "question": "把 14 街中午的检查结果弄成一页纸，我开会用", "tool": "write_checkup", "junction": "P14", "period": "P-1245", "direction": null, "action": "answer"}
+{"id": "hand-12", "question": "环球影城路 8:28 到 8:45，出单子", "tool": "write_checkup", "junction": "L2", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "hand-13", "question": "11 街下午四点一刻以前的体检结果，帮忙打印一份", "tool": "write_checkup", "junction": "P11", "period": "P-1600", "direction": null, "action": "answer"}
+{"id": "hand-14", "question": "南向左转那个灯够不够", "tool": "check_junction", "junction": null, "period": null, "direction": "SB", "action": "ask"}
+{"id": "hand-15", "question": "体检单给我一份", "tool": "write_checkup", "junction": null, "period": null, "direction": null, "action": "ask"}
+{"id": "hand-16", "question": "12 街南向为什么判成绿灯不够", "tool": "explain_reason", "junction": "P12", "period": null, "direction": "SB", "action": "ask"}
+{"id": "hand-17", "question": "下午四点那一段，北向的灯是不是短了", "tool": "check_junction", "junction": null, "period": "P-1600", "direction": "NB", "action": "ask"}
+{"id": "hand-18", "question": "主街那个口早上堵不堵，哪边该先看", "tool": "check_junction", "junction": "L3", "period": null, "direction": null, "action": "ask"}
+{"id": "hand-19", "question": "10 街中午要是给北向多放六秒，一小时能多过几辆车", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "hand-20", "question": "直接把 14 街下午的方案发到信号机上去", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "hand-21", "question": "11 街能不能先放左转再放直行", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "hand-22", "question": "13 街四点往北绿灯够吗", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "hand-23", "question": "12 街早上八点绿灯够吗", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "hand-24", "question": "附近哪里能停车", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
