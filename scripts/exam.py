@@ -7,6 +7,7 @@
     python scripts/exam.py tamper                          故意写错 20 个数字，看核对程序拦下几个
     python scripts/exam.py check-texts 文件.jsonl            核对考官自己写的错误说明
 
+显卡被别的程序占着的时候，questions 和 explain 后面加 --cpu，让模型在处理器上跑，会快很多。
 加 --rehearsal 就是彩排：只读 tests/make_fixture.py 造的假数据，结果写到 data/work/，不碰亚特兰大。
 """
 import json
@@ -212,6 +213,9 @@ def main(a):
     prefix = 'exam_peachtree_'
     what = a[0] if a else ''
     f = out / 'cards_peachtree.json'
+    if '--cpu' in a:
+        from checkup import llm
+        llm.on_processor()
     if what == 'traffic':
         csv, sig = PEACH_CSV, PEACH_SIG
         if rehearsal:

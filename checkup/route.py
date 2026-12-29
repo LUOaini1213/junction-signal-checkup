@@ -104,7 +104,7 @@ def find_period(q, city):
             got = [p for p in mine if SPANS[p][0] - 15 <= c <= SPANS[p][1]]
         return got[0] if got else 'unknown'
     if city != 'lankershim':
-        if re.search(r'中午|午间|正午|午饭|noon', t):
+        if re.search(r'中午|午间|正午|午饭|(?<!after)noon', t):
             return 'P-1245'
         if re.search(r'下午|午后|傍晚|晚高峰|afternoon', t):
             return 'P-1600'
@@ -204,10 +204,11 @@ PROMPT = f"""你把信号工程师的一句话填成表格，只填表，不回�
 
 表格四项：
 intent 想做什么：
-  check  问绿灯够不够、哪个方向该看、有没有空
-  why    问为什么、依据是什么
-  sheet  要一份体检单、报告、表格
-  other  别的事：问能省多少时间、要改放行顺序、要直接改灯、问天气路线等
+  check  问路口现在怎么样：绿灯够不够、短不短、浪费不浪费、堵不堵、车过不过得完、哪个方向该看
+  why    已经有了结论，问为什么、依据是什么、怎么看出来的
+  sheet  要一份体检单、报告、表格、一页纸
+  other  这个工具不做的事：问加灯以后能省多少时间或多过几辆车，要改放行顺序，要直接改灯或下发，问天气、停车、路线
+  只是在打听路口情况的，说得再随便也是 check，不是 other。
 junction 路口编号。没提到路口填 none；提到了但上面没有填 unknown（例如第 13 街）。
 period 时段编号。没提到时间填 none；提到了但上面没有填 unknown（例如晚上九点）。
   「中午」是 P-1245，「下午」或「四点」是 P-1600，「八点半」是 L-0828，「八点五十」是 L-0845。
@@ -216,9 +217,12 @@ direction 车往哪边开：NB 往北，SB 往南，EB 往东，WB 往西。没�
 
 例子：
 「10 街中午往北绿灯够吗」 -> check, P10, P-1245, NB
+「斯图尔特街八点半往南那边是不是老堵着」 -> check, L4, L-0828, SB
+「北向绿灯是不是给长了」 -> check, none, none, NB
 「凭什么说主街八点五十南向有空」 -> why, L3, L-0845, SB
 「给我出一张体检单」 -> sheet, none, none, none
 「14 街下午加五秒能少等多久」 -> other, P14, P-1600, none
+「12 街中午先放直行行不行」 -> other, P12, P-1245, none
 
 这句话是："""
 

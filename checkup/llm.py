@@ -23,6 +23,13 @@ def _options(limit):
     return {'temperature': 0, 'num_predict': limit, 'seed': 1, 'presence_penalty': 0, 'stop': ['<|im_end|>']}
 
 
+def on_processor(model=MODEL):
+    """显卡被别的程序占满时，先叫一声让模型整个放在处理器上。这台机器上反而快得多（约 4 秒一题）。"""
+    req = urllib.request.Request(URL, json.dumps({'model': model, 'options': {'num_gpu': 0}, 'keep_alive': '10m'}).encode(),
+                                 {'Content-Type': 'application/json'})
+    urllib.request.urlopen(req, timeout=120).read()
+
+
 def warm(prefix, timeout=300):
     """先把固定不变的开头算一遍，后面的问题接着算就快了。"""
     _post({'model': MODEL, 'prompt': HEAD + prefix, 'raw': True, 'stream': False, 'keep_alive': '5m',

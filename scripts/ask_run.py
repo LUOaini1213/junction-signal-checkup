@@ -1,6 +1,6 @@
 """让本机大模型和关键词规则各答一遍题，逐条落盘，断了能接着跑。
 
-    python scripts/ask_run.py 题目.jsonl 结果.jsonl [--limit 10] [--minutes 8]
+    python scripts/ask_run.py 题目.jsonl 结果.jsonl [--limit 10] [--minutes 8] [--cpu]
 
 题目每行一个 JSON，要有 id 和 question。结果每行：规则的答案、模型的答案、模型加程序核对的答案。
 要先拿大模型的锁（见 README）。
@@ -40,6 +40,8 @@ def main(src, dst, limit=None, minutes=8.0):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if '--cpu' in a:
+        llm.on_processor()
     n = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     m = float(a[a.index('--minutes') + 1]) if '--minutes' in a else 8.0
     main(a[0], a[1], n, m)

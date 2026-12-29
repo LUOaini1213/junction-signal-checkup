@@ -53,11 +53,14 @@ def questions_text():
     out = []
     d = maybe('dev_questions_score.json')
     if d:
-        out.append(f"开发时用另一个本机模型（gemma3:4b）写的 {d['n']} 道题试过：大模型加程序核对答对 {d['model_checked']['right']} 道，"
-                   f"只用大模型 {d['model_only']['right']} 道，关键词规则 {d['rules']['right']} 道。这些题改规则的时候看过，不能当成绩。")
+        t = d['total']
+        out.append(f"开发时试了 {t['n']} 道题（{d['gemma']['n']} 道由另一个本机模型 gemma3:4b 写，{d['hand']['n']} 道由 AI 助手写）："
+                   f"关键词规则答对 {t['rules']} 道，大模型加程序核对 {t['model_checked']} 道，只用大模型 {t['model_only']} 道。"
+                   '这些题在改规则和提示词的时候都看过，不能当成绩。大模型单独用常把方向填反、替人补上没说的时段，'
+                   '所以路口、时段、方向都由程序再对一遍原话。')
     e = maybe('explain_dev_summary.json')
     if e:
-        out.append(f"让它写 {e['n']} 条说明，{e['model']} 条一次通过核对，其余 {e['template']} 条换成了固定模板。")
+        out.append(f"让它写 {e['n']} 条说明，{e['model']} 条一次通过核对。不过写出来的和固定模板差不多，这一步其实不用大模型也行。")
     x = maybe('exam_questions_score.json')
     out.append(f"封存的 {x['n']} 道新题只答一次：大模型加程序核对 {x['model_checked']['right']} 道，关键词规则 {x['rules']['right']} 道。推荐：{x['recommend']}。"
                if x else '封存的新题还没有考。')

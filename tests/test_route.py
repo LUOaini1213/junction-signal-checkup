@@ -71,6 +71,10 @@ def test_scoring_accepts_other_spellings():
     assert (g['junction'], g['period'], g['direction'], g['action']) == ('P10', 'P-1245', None, 'answer')
 
 
+def test_noon_is_not_afternoon():
+    assert route.find_period('noon', 'peachtree') == 'P-1245' and route.find_period('afternoon', 'peachtree') == 'P-1600'
+
+
 def test_scoring():
     gold = {'tool': 'check_junction', 'junction': 'P10', 'period': 'P-1245', 'direction': None, 'action': 'answer'}
     assert exam.same({**gold, 'direction': 'NB'}, gold)                       # 标准答案没写方向就不查方向

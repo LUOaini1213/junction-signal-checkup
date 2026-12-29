@@ -1,6 +1,6 @@
 """让本机大模型给一批卡片写说明，程序核对，逐条落盘。
 
-    python scripts/explain_run.py 城市 结果.jsonl [--limit 10] [--minutes 8]
+    python scripts/explain_run.py 城市 结果.jsonl [--limit 10] [--minutes 8] [--cpu]
 """
 import json
 import sys
@@ -41,6 +41,8 @@ def main(city, dst, limit=None, minutes=8.0):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if '--cpu' in a:
+        llm.on_processor()
     n = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     m = float(a[a.index('--minutes') + 1]) if '--minutes' in a else 8.0
     main(a[0], a[1], n, m)

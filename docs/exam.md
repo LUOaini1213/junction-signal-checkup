@@ -23,9 +23,11 @@ python scripts/exam.py traffic
 - `direction`：车往哪边开，`NB` 往北，`SB` 往南，`EB` 往东，`WB` 往西；没有就写 `null`，写 `null` 的不查方向。
 
 ```
-python scripts/exam.py questions 题目.jsonl      # 要先拿大模型的锁；默认 8 分钟就停，再跑一次会接着答
+python scripts/exam.py questions 题目.jsonl --cpu   # 要先拿大模型的锁；默认 8 分钟就停，再跑一次会接着答
 python scripts/exam.py score 答案.jsonl          # 不需要大模型
 ```
+
+`--cpu` 让模型在处理器上跑。显卡被别的程序占满时，在显卡上一题要几分钟，在处理器上约 4 秒。显卡空着就可以不加。
 
 判分：`action` 要对；标准答案是 `answer` 的，工具、路口、时段也要对，写了方向的方向也要对。认不出来的写法会原样留在 `results/exam_questions_score.json` 的 `missed` 里，请先看一眼是不是写法问题。
 
