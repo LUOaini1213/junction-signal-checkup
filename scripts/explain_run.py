@@ -11,8 +11,9 @@ from checkup import llm
 
 
 def chosen(city):
-    """每个能判断的方向取两档：20% 的车和全部车辆。"""
-    return [c for c in read(RESULTS / f'cards_{city}.json') if 'K' in c and c['share'] in (0.2, 1.0)]
+    """每个能判断的方向取两档：先是 20% 的车，再是全部车辆。"""
+    cards = [c for c in read(RESULTS / f'cards_{city}.json') if 'K' in c and c['share'] in (0.2, 1.0)]
+    return sorted(cards, key=lambda c: c['share'])
 
 
 def main(city, dst, limit=None, minutes=8.0):
@@ -22,6 +23,8 @@ def main(city, dst, limit=None, minutes=8.0):
     except FileNotFoundError:
         done = set()
     todo = [c for c in chosen(city) if f"{c['id']}|{c['share']}" not in done]
+    if todo:
+        llm.warm(llm.SAY)
     n = 0
     for c in todo[:limit]:
         if time.time() - start > minutes * 60:

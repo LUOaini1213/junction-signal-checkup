@@ -21,6 +21,8 @@ def main(src, dst, limit=None, minutes=8.0):
     except FileNotFoundError:
         done = set()
     left = [q for q in qs if q['id'] not in done][:limit]
+    if left:
+        llm.warm(route.PROMPT)
     for i, q in enumerate(left):
         if time.time() - start > minutes * 60:
             left = left[:i]

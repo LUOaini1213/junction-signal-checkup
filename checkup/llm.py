@@ -8,16 +8,37 @@ URL = 'http://127.0.0.1:11434/api/generate'
 MODEL = 'qwen3.5:4b'
 
 
-def call(prompt, schema=None, model=MODEL, timeout=240, limit=300):
-    """有 schema 就要求模型按表格填，返回字典；没有就返回原话。"""
-    body = {'model': model, 'prompt': prompt, 'stream': False, 'think': False,
-            'keep_alive': '5m', 'options': {'temperature': 0, 'num_predict': limit, 'seed': 1}}
-    if schema:
-        body['format'] = schema
+# qwen3.5 的对话格式，关掉「思考」。自己拼好，开头固定不变的说明就能只算一次、反复用
+HEAD = '<|im_start|>user\n'
+TAIL = '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+
+
+def _post(body, timeout):
     req = urllib.request.Request(URL, json.dumps(body).encode('utf-8'), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        text = json.loads(r.read().decode('utf-8'))['response']
-    return json.loads(text) if schema else text
+        return json.loads(r.read().decode('utf-8'))['response']
+
+
+def _options(limit):
+    return {'temperature': 0, 'num_predict': limit, 'seed': 1, 'presence_penalty': 0, 'stop': ['<|im_end|>']}
+
+
+def warm(prefix, timeout=300):
+    """先把固定不变的开头算一遍，后面的问题接着算就快了。"""
+    _post({'model': MODEL, 'prompt': HEAD + prefix, 'raw': True, 'stream': False, 'keep_alive': '5m',
+           'options': _options(1)}, timeout)
+
+
+def call(prompt, schema, timeout=300, limit=300):
+    """要求模型按表格填，返回字典。"""
+    return json.loads(_post({'model': MODEL, 'prompt': HEAD + prompt + TAIL, 'raw': True, 'stream': False,
+                             'keep_alive': '5m', 'format': schema, 'options': _options(limit)}, timeout))
+
+
+def plain(prompt, model, timeout=300, limit=60):
+    """让别的本机模型随便说一句，只在造开发题时用。"""
+    return _post({'model': model, 'prompt': prompt, 'stream': False, 'keep_alive': '1m',
+                  'options': {'temperature': 0, 'num_predict': limit, 'seed': 1}}, timeout)
 
 
 SAY = """你给信号工程师写两三句中文说明。规矩：
