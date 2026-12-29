@@ -31,13 +31,18 @@ def exam_text():
         return ('## 在亚特兰大的考试\n\n**还没有考。** 规则冻结以后，由另一个人在亚特兰大 Peachtree 街的数据上只跑一次。'
                 '及格线：说错不超过开口次数的 5%。', 'The one-time test on Peachtree Street, Atlanta has not been run yet.')
     v, a, g = r['verdict'], r['methods']['按周期算'], r['green_start']
-    t = r['truth_count']
+    t, rng = r['truth_count'], r['range95']['按周期算']
     lines = ['## 在亚特兰大的考试（只跑了一次）', '',
              f"规则冻结以后，由另一个人在 Peachtree 街跑了一次。{r['units']} 个能判断的方向和时段，标准答案是："
              f"{t['short']} 个绿灯不够，{t['spare']} 个有空，{t['unsure']} 个说不准。", '',
              f"按事先写好的及格线（说错不超过开口次数的 5%）：按周期算 **{'及格' if v['cycle_rule_passes'] else '没有及格'}**。"
              f"推荐：{v['recommend']}。" + (f"单独看，{'、'.join(pc(float(x)) for x in v['rates_over_line'])} 这几档说错超过了 5%。" if v['rates_over_line'] else ''),
              '', table({k: {'all': x} for k, x in r['methods'].items()}), '',
+             f"分开看按周期算：说「绿灯不够」{a['said_short']:,} 次，错 {a['wrong_short']:,} 次；说「绿灯有空」{a['said_spare']:,} 次，"
+             f"错 {a['wrong_spare']:,} 次。" + (f"把方向整组重抽，说错比例的 95% 范围是 {pc(rng[0], 1)} 到 {pc(rng[1], 1)}。" if rng else ''), '',
+             '| 看得到的车 | 开口的比例 | 说错占开口的比例 |', '|---|---|---|',
+             *[f"| {pc(float(k))} | {pc(x['spoke_share'])} | {'没开过口' if x['wrong_share'] is None else pc(x['wrong_share'], 1)} |"
+               for k, x in r['cycle_rule_by_rate'].items()], '',
              f"只用轨迹推算绿灯开始时刻：和官方记录比，{g['found']} 次平均差 {g['mean_abs_s']} 秒，{g['missed']} 次推不出来。"]
     en = (f"In the one-time test on Peachtree Street, Atlanta it was wrong in {'none' if a['wrong_share'] is None else pc(a['wrong_share'], 1)}"
           f" of the times it spoke, and spoke {pc(a['spoke_share'])} of the time.")
@@ -87,6 +92,7 @@ def values():
         'exam_section': ex, 'exam_en': en, 'gs_n': gs['found'], 'gs_err': gs['mean_abs_s'], 'gs_2s': pc(gs['within_2s']),
         'gs_miss': gs['missed'], 'tamper_n': tam['n'], 'tamper_blocked': tam['blocked'],
         'questions_section': questions_text(), 'n_tests': mut.get('tests', 0), 'mut_n': mut['n'], 'mut_caught': mut['caught'],
+        'mut_missed': len(mut.get('first_run_missed', [])),
     }
 
 

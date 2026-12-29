@@ -26,9 +26,9 @@
 
 - 按周期算，在这些抽样里**一次都没说错**，但也只在 {{lk_spoke}} 的时候开口。车越多开口越多：{{lk_by_rate}}。
 - 唯一那个绿灯不够的方向（环球影城路口南向左转，08:45 到 09:00，来了 {{hard_all}} 辆车），要看到大约 {{hard_half}} 辆，才有一半的时候说得出来；看到 {{hard_90}} 辆，才有九成。只有 10% 的车开着导航时，说得出来的只有 {{hard_10}}。
-- 「谁停得最久就给谁」说错了 {{longest_wrong}}。停得久常常只是红灯长，不是绿灯放不完。
+- 「谁停得最久就给谁」说错了 {{longest_wrong}}。它每次都要指一个方向，可大多数路口这段时间根本没有哪个方向不够；停得久常常只是红灯长。
 - **简单办法在真实方向上不输**：「满 {{least}} 辆才说」同样没说错，开口还更多（{{by_count_spoke}} 比 {{lk_spoke}}）。但是把真实的周期重新拼成「差一个周期才够格」的时段（合成的），它最坏会错说 {{by_count_worst}}，按周期算最坏是 {{cycle_worst}}。所以洛杉矶分不出胜负，由另一座城市决定推荐哪个，办法事先写死在 [设计稿](docs/design.md) 里。
-- 同一时段多攒几天也没有用：看不到的那几辆没过去的车，每天都看不到。见 `results/more_days.json`。
+- 多攒几天也不管用。把同样的周期重新拼成 2 天、4 天、8 天（合成的），「绿灯不够」并没有更容易说出来：没过去的车每轮只有几辆，看到的车少，每天都会漏掉它们。见 `results/more_days.json`。
 
 {{exam_section}}
 
@@ -55,7 +55,7 @@ python -m pytest -q
 想从原始数据开始：先跑 `python scripts/download.py`（约 236 MB，免登录），再跑 `python scripts/run_all.py --raw`。
 大模型那部分要本机装 Ollama 和 qwen3.5:4b，见 `scripts/ask_run.py` 和 `scripts/explain_run.py`。
 
-测试一共 {{n_tests}} 个。为了确认测试真的会报错，故意改坏 {{mut_n}} 处代码，{{mut_caught}} 处都有测试变红，记录在 `results/mutation.json`。
+测试一共 {{n_tests}} 个。为了确认测试真的会报错，故意改坏 {{mut_n}} 处代码，{{mut_caught}} 处都有测试变红（第一次跑时有 {{mut_missed}} 处没被发现，补了测试再整套重跑），记录在 `results/mutation.json`。
 
 ## 哪些地方不能信
 

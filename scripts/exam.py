@@ -1,7 +1,7 @@
 """考试。由另一个人在冻结之后跑，亚特兰大只跑一次。
 
     python scripts/exam.py traffic                         亚特兰大：标准答案、抽样、四种办法、绿灯开始时刻
-    python scripts/exam.py questions 题目.jsonl [--limit 10]   大模型和规则各答一遍（要先拿大模型的锁，断了能续）
+    python scripts/exam.py questions 题目.jsonl [--limit 10] [--minutes 8]   大模型和规则各答一遍（要先拿大模型的锁，断了能续）
     python scripts/exam.py score 答案.jsonl                 给 questions 的结果打分
     python scripts/exam.py explain [--limit 10]            让大模型给亚特兰大的卡片写说明，程序核对（要拿锁）
     python scripts/exam.py tamper                          故意写错 20 个数字，看核对程序拦下几个
@@ -206,6 +206,7 @@ def main(a):
     rehearsal = '--rehearsal' in a
     a = [x for x in a if x != '--rehearsal']
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
+    minutes = float(a[a.index('--minutes') + 1]) if '--minutes' in a else 8.0
     out = ROOT / 'data' / 'work' if rehearsal else RESULTS
     out.mkdir(parents=True, exist_ok=True)
     prefix = 'exam_peachtree_'
@@ -220,14 +221,14 @@ def main(a):
         traffic(csv, sig, out, prefix)
     elif what == 'questions':
         import ask_run
-        ask_run.main(a[1], out / 'exam_questions.jsonl', limit)
+        ask_run.main(a[1], out / 'exam_questions.jsonl', limit, minutes)
     elif what == 'score':
         r = score(out / 'exam_questions.jsonl', a[1])
         save(out / 'exam_questions_score.json', r)
         print(json.dumps({k: r[k] for k in r if k != 'missed'}, ensure_ascii=False, indent=1))
     elif what == 'explain':
         import explain_run
-        explain_run.main('peachtree', out / 'exam_explain.jsonl', limit)
+        explain_run.main('peachtree', out / 'exam_explain.jsonl', limit, minutes)
     elif what in ('tamper', 'check-texts'):
         c = read(f) if f.exists() else read(RESULTS / 'cards_lankershim.json')
         r = tamper(c) if what == 'tamper' else check_texts(a[1], c)

@@ -41,7 +41,7 @@ ol.list li:first-child{border-top:0}
 .acts button{padding:5px 12px;font-size:14px;min-height:38px}
 svg{display:block;width:100%;height:auto}
 #sketch svg{max-width:420px;margin:0 auto}
-#curve svg{max-width:760px}
+#curve svg{max-width:760px;min-width:520px}
 svg text{fill:var(--ink);font-family:inherit}
 svg .t2{fill:var(--ink2)}
 .wide{overflow-x:auto}
@@ -100,7 +100,7 @@ a{color:var(--blue)}
 <section>
   <h2>看到多少辆车，工具才说得出话</h2>
   <p class="small" id="cNote"></p>
-  <div id="curve"></div>
+  <div class="wide" id="curve"></div>
   <details><summary>用表格看这条线</summary><div class="wide" id="cTable"></div></details>
 </section>
 
@@ -156,7 +156,7 @@ function list(){
   $('listNote').textContent=S.share>=1?'这一档用了全部车辆，等于标准答案的底子。换成别的比例，看结论还站不站得住。':`从全部车辆里随手抽 ${pct(S.share)} 当作开着导航的车，下面是其中固定的一次。`;
   $('list').replaceChildren(...ok.map((c,i)=>{
     const key=c.id+'|'+c.share,cur=memo.get(key);
-    const b=el('button',{type:'button',class:'row','aria-pressed':String(c.id===S.unit),onclick:()=>{S.unit=c.id;draw()}},
+    const b=el('button',{type:'button',class:'row','aria-pressed':String(c.id===S.unit),onclick:()=>{S.unit=c.id;draw();if(innerWidth<=820)$('jName').scrollIntoView({block:'start'})}},
       el('span',{class:'tag'},dot(c.verdict),`${i+1}. ${jn(c.junction).name} ${way(c)}：${verdictText(c)}`),
       el('span',{class:'small',text:` 看到 ${c.n_cars} 辆车，覆盖 ${c.n} / ${c.K} 个周期`}));
     const acts=el('div',{class:'acts',role:'group','aria-label':'工程师意见'},...['采纳','退回','拿不准'].map(w=>el('button',{type:'button','aria-pressed':String(cur===w),text:w,onclick:()=>{memo.set(key,cur===w?null:w);list()}})));

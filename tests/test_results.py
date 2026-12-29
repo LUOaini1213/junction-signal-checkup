@@ -39,6 +39,7 @@ def test_summary_matches_draws():
     s = read(RESULTS / 'lankershim_sampling.json')
     for r in experiment.RULES[:3]:
         assert experiment.tally(d, r) == s[r]['all']
+    assert experiment.tally_longest(d)['all'] == s[experiment.RULES[3]]['all']
 
 
 def test_rule_in_use_is_the_rule_that_was_chosen():

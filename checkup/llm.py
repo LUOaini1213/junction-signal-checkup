@@ -8,12 +8,16 @@ URL = 'http://127.0.0.1:11434/api/generate'
 MODEL = 'qwen3.5:4b'
 
 
-def call(prompt, schema, model=MODEL, timeout=240, limit=300):
-    body = {'model': model, 'prompt': prompt, 'stream': False, 'think': False, 'format': schema,
+def call(prompt, schema=None, model=MODEL, timeout=240, limit=300):
+    """有 schema 就要求模型按表格填，返回字典；没有就返回原话。"""
+    body = {'model': model, 'prompt': prompt, 'stream': False, 'think': False,
             'keep_alive': '5m', 'options': {'temperature': 0, 'num_predict': limit, 'seed': 1}}
+    if schema:
+        body['format'] = schema
     req = urllib.request.Request(URL, json.dumps(body).encode('utf-8'), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(json.loads(r.read().decode('utf-8'))['response'])
+        text = json.loads(r.read().decode('utf-8'))['response']
+    return json.loads(text) if schema else text
 
 
 SAY = """你给信号工程师写两三句中文说明。规矩：

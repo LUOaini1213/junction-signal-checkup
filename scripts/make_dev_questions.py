@@ -5,6 +5,7 @@
 """
 import json
 import random
+import time
 
 from common import ROOT
 from checkup import llm
@@ -59,14 +60,17 @@ def prompt(r):
             '要求：意思不能变，提到的路口和时间要写出来，没提到的不要自己加；换自己的说法。只写这一句。\n')
 
 
-def main():
+def main(minutes=8.0):
+    start = time.time()
     done = {json.loads(x)['id'] for x in OUT.read_text(encoding='utf-8').splitlines()} if OUT.exists() else set()
-    schema = {'type': 'object', 'properties': {'question': {'type': 'string'}}, 'required': ['question']}
     for r in plan():
         if r['id'] in done:
             continue
-        q = llm.call(prompt(r), schema, model='gemma3:4b', limit=120)['question']
-        row = {'id': r['id'], 'question': q.strip(), **{k: r[k] for k in ('tool', 'junction', 'period', 'direction', 'action')}}
+        if time.time() - start > minutes * 60:
+            print('到时间了，下次接着写')
+            break
+        q = llm.call(prompt(r), model='gemma3:4b', limit=60).strip().splitlines()[0].strip(' "“”')
+        row = {'id': r['id'], 'question': q, **{k: r[k] for k in ('tool', 'junction', 'period', 'direction', 'action')}}
         with OUT.open('a', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(row, ensure_ascii=False) + '\n')
         print(row, flush=True)

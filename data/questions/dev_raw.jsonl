@@ -1,1 +1,3 @@
 {"id": "dev-01", "question": ":12:45-13:00时，第11街路口往南车流量绿灯够吗？", "tool": "check_junction", "junction": "P11", "period": "P-1245", "direction": "SB", "action": "answer"}
+{"id": "dev-02", "question": "101 公路出口那个路口，08:28 到 08:45 那个时间段的配时方案，究竟是怎么想出来的啊？", "tool": "explain_reason", "junction": "L1", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-03", "question": "环球影城路口早上八点五十左右的红绿灯配时数据报告能查到吗？", "tool": "write_checkup", "junction": "L2", "period": "L-0845", "direction": null, "action": "answer"}

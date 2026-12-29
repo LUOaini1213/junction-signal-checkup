@@ -17,6 +17,10 @@ CASES = [
     ('第10街早上八点半绿灯够吗', (None, None, None, None, 'decline')),
     ('11街中午加五秒能省多少时间', (None, None, None, None, 'decline')),
     ('帮我把12街下午的绿灯改长一点', (None, None, None, None, 'decline')),
+    ('10th街晚高峰哪边最该看', ('check_junction', 'P10', 'P-1600', None, 'answer')),
+    ('12th St 12点50从南往北给我来一张体检单', ('write_checkup', 'P12', 'P-1245', 'NB', 'answer')),
+    ('把第14街下午四点的左转和直行对调一下', (None, None, None, None, 'decline')),
+    ('第11街下午两点绿灯够吗', (None, None, None, None, 'decline')),
 ]
 
 
@@ -36,6 +40,13 @@ def fake(**k):
 def test_model_cannot_invent_a_junction_or_time():
     plain, checked, _ = route.by_model('绿灯够不够啊', fake(junction='P10', period='P-1245'))
     assert plain['action'] == 'answer' and checked['action'] == 'ask'
+
+
+def test_model_cannot_invent_just_one_of_them():
+    r = route.by_model('中午绿灯够不够', fake(junction='P10', period='P-1245'))[1]
+    assert r['action'] == 'ask' and r['junction'] is None and '哪个路口' in r['say']
+    r = route.by_model('第10街绿灯够不够', fake(junction='P10', period='P-1245'))[1]
+    assert r['action'] == 'ask' and r['period'] is None and '哪个时段' in r['say']
 
 
 def test_words_in_the_question_win_over_the_model():

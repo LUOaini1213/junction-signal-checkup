@@ -27,6 +27,7 @@ def test_twenty_wrong_numbers_are_all_blocked():
         f"有 {c['m_fail']} 个周期有车", f"有 {c['K']} 个周期有车"),                       # 两个数对调
     lambda t, c: t + '预计能省下不少时间。',
     lambda t, c: t.replace('绿灯不够', '绿灯有空'),
+    lambda t, c: t + '不过也可以说绿灯有空。',
     lambda t, c: t.replace('南向左转', '北向左转'),
     lambda t, c: t.replace('左转', '直行'),
     lambda t, c: t.replace(f"{c['m_fail']} 个周期有车", '四个周期有车'),

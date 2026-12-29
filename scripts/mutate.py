@@ -15,6 +15,9 @@ import zipfile
 
 from common import RESULTS, ROOT, save
 
+# 第一次跑（2026-12-29）时这三处没有测试发现，补了测试以后整套重跑
+FIRST_RUN_MISSED = ['不查写反的结论', '模型可以自己编路口', '对照办法的对错算反']
+
 M = [
     ('checkup/cycles.py', "c.stop1 < end[k] - C.JOIN_BEFORE_END", "c.stop1 < end[k]", '最后几秒才停下的车也算没放完'),
     ('checkup/cycles.py', "limit = yel[k] + C.AFTER_YELLOW", "limit = end[k]", '黄灯过线也算没过去'),
@@ -91,14 +94,14 @@ def main(limit=None):
         rows.append({'file': path, 'what': what, 'caught': code == 1, 'first_red': red[:1], 'pytest': re.sub(r' in [\d.]+s.*', '', tail)})
         print('变红' if code == 1 else '没发现', what, red[:1], flush=True)
         n = old.get('tests', 0)
-        save(f, {'n': len(rows), 'caught': sum(r['caught'] for r in rows), 'tests': n, 'rows': rows})
+        save(f, {'n': len(rows), 'caught': sum(r['caught'] for r in rows), 'tests': n, 'first_run_missed': FIRST_RUN_MISSED, 'rows': rows})
     shutil.rmtree(box, ignore_errors=True)
     left = len(M) - len(rows)
     if left == 0:
         r = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--collect-only'], cwd=ROOT, capture_output=True, text=True,
                            encoding='utf-8', errors='replace')
         n = int(re.search(r'(\d+) tests? collected', r.stdout).group(1))
-        save(f, {'n': len(rows), 'caught': sum(x['caught'] for x in rows), 'tests': n, 'rows': rows})
+        save(f, {'n': len(rows), 'caught': sum(x['caught'] for x in rows), 'tests': n, 'first_run_missed': FIRST_RUN_MISSED, 'rows': rows})
     print('还剩', left)
 
 
