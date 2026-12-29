@@ -1,0 +1,41 @@
+{
+ "directions": 18,
+ "same_as_exam": 18,
+ "exam_directions": 18,
+ "truth_count": {
+  "short": 0,
+  "spare": 9,
+  "unsure": 9
+ },
+ "green_start": {
+  "found": 84,
+  "missed": 11,
+  "mean_abs_s": 1.95,
+  "median_abs_s": 1.2,
+  "within_2s": 0.7738
+ },
+ "redraws": 40,
+ "redraw_wrong_share": {
+  "按周期算": {
+   "mean": 0.014,
+   "lowest": 0.004,
+   "highest": 0.0295,
+   "over_5_percent": 0,
+   "mean_spoke_share": 0.0273
+  },
+  "满 15 辆才说": {
+   "mean": 0.05,
+   "lowest": 0.0391,
+   "highest": 0.0646,
+   "over_5_percent": 19,
+   "mean_spoke_share": 0.056
+  },
+  "不管车多少都给建议": {
+   "mean": 0.4963,
+   "lowest": 0.4944,
+   "highest": 0.4986,
+   "over_5_percent": 40,
+   "mean_spoke_share": 0.9038
+  }
+ }
+}

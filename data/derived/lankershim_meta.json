@@ -11,7 +11,7 @@
  },
  "signal_fit": {
   "L1": {
-   "shift_s": 1.5,
+   "shift_s": 1.25,
    "share_crossing_in_red": 0.0275
   },
   "L2": {

@@ -4,6 +4,8 @@
   rules  关键词规则，不用大模型
   model  本机大模型填表，再由程序核对（路口必须真的在问题里出现过）
 最后「回答、反问、不做」由同一段代码决定。
+
+标着「考后补」的几处，是看过封存的 40 道题以后才加的，不算进考试成绩（见 docs/exam.md）。
 """
 import re
 
@@ -28,9 +30,33 @@ ALIAS = {
 NUM_ST = {10: 'P10', 11: 'P11', 12: 'P12', 14: 'P14'}
 
 
+# 考后补：别的城市也有 14 街。名单不全，只列常见的大城市
+ELSEWHERE = (r'纽约|芝加哥|旧金山|波士顿|西雅图|伦敦|巴黎|东京|新加坡|香港|北京|上海|广州|深圳|杭州|南京|苏州|武汉|成都|重庆|'
+             r'西安|天津|长沙|郑州|青岛|new york|chicago|london|singapore')
+FIXED = r'打错|说错|写错|搞错|弄错|更正|应该是|不对[，,是]'
+
+
 def find_junction(q):
     """返回（编号，还是 None，还是 'unknown'）。unknown＝提到了一个数据里没有的路口。"""
     t = _norm(q)
+    if re.search(ELSEWHERE, t):
+        return 'unknown'
+    hits = street_hits(t)
+    if hits:
+        return (max(hits) if re.search(FIXED, t) else min(hits))[1]      # 自己改过口的，听后说的那个
+    if re.search(r'tenth', t):
+        return 'P10'
+    if re.search(r'eleventh', t):
+        return 'P11'
+    if re.search(r'twelfth', t):
+        return 'P12'
+    if re.search(r'fourteenth', t):
+        return 'P14'
+    return None
+
+
+def street_hits(t):
+    """原话里提到的每个路口：（位置，编号）。"""
     hits = []
     for m in re.finditer(r'(?:第\s*)?(\d{1,3}|十[一二三四五六七八九]?)\s*(?:号\s*)?(?:大?街|th(?![a-z])|st\s+st|路口)', t):
         x = m.group(1)
@@ -45,17 +71,18 @@ def find_junction(q):
     m = re.search(r'(?<![a-z])p(1[0-4])(?!\d)', t)
     if m:
         hits.append((m.start(), NUM_ST.get(int(m.group(1)), 'unknown')))
-    if hits:
-        return min(hits)[1]
-    if re.search(r'tenth', t):
-        return 'P10'
-    if re.search(r'eleventh', t):
-        return 'P11'
-    if re.search(r'twelfth', t):
-        return 'P12'
-    if re.search(r'fourteenth', t):
-        return 'P14'
-    return None
+    return hits
+
+
+def more_than_one(q):
+    """考后补：一句话里问了两个路口或两个时段。这时先反问，不挑一个硬答。"""
+    t = _norm(q)
+    if re.search(FIXED, t):
+        return False
+    if len({j for _, j in street_hits(t)}) > 1:
+        return True
+    noon, late = re.search(r'中午|午间|正午|(?<!\d)12:(4[5-9]|5\d)', t), re.search(r'下午|傍晚|晚高峰|(?<!\d)16:0\d', t)
+    return bool(noon and late)
 
 
 HOUR_CN = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10,
@@ -138,11 +165,11 @@ def find_direction(q):
 
 
 OTHER = (r'省(下)?(多少|几)|节省|能省|少(等|堵)(多少|几)|快(多少|几)|缩短|提升|提高.{0,4}(效率|速度)|仿真|模拟|放行顺序|相序|相位(顺序|调整|改)|'
-         r'(帮我|直接|马上|立刻|替我|自动).{0,16}(改|调|下发|延长|加)|下发|改成|调成|天气|停车|多过(多少|几)|发到|限速|事故|罚款|违章|'
+         r'(帮我|直接|马上|立刻|替我|自动).{0,16}(改|调|下发|延长|加)|下发|改成|调成|天气|停车(?=场|位|费)|(?:哪|能|好|可以).{0,4}停车|多过(多少|几)|发到|限速|事故|罚款|违章|'
          r'效率|对调|调换|换个顺序|先放(左转|直行)|把.{0,16}(绿灯|红灯|配时).{0,4}(改|调|延长|加|设)|关掉|远程|'
          r'导航到|怎么走|路线|公交|地铁|股票|笑话|写首|翻译|预测|明天|下周|装.{0,4}(红绿灯|摄像头)|抓拍')
-WHY = r'为什么|为啥|为何|原因|依据|凭什么|怎么(看出|得出|判断|想|定|算)|理由|根据什么|证据|咋(看出|得出)|解释|根据|怎么来|看出来|支撑|靠不靠谱'
-SHEET = r'体检单|体检表|报告|清单|单子|表格|一张表|汇总|(写|出|来|开|做|给我|弄)(一)?(个|份|张)|导出|打印|生成|整理|一页纸|弄成'
+WHY = r'为什么|为什吗|为啥|为何|(?:怎么|咋)(?:这么|那么|老是|总是)|原因|依据|凭什么|怎么(看出|得出|判断|想|定|算)|理由|根据什么|证据|咋(看出|得出)|解释|根据|怎么来|看出来|支撑|靠不靠谱'
+SHEET = r'体检|体简单|报告|清单|单子|表格|一张表|汇总|(写|出|来|开|做|给我|弄)(一)?(个|份|张)|导出|打印|生成|整理|一页纸|弄成'
 
 
 def find_intent(q):
@@ -180,7 +207,13 @@ def settle(intent, junction, period, direction):
     return {**out, 'action': 'answer', 'say': ''}
 
 
+TWO = {'tool': None, 'junction': None, 'period': None, 'direction': None, 'action': 'ask',
+       'say': '一次只能查一个路口、一个时段。请问先看哪个路口、哪个时段？'}
+
+
 def by_rules(q):
+    if find_intent(q) != 'other' and more_than_one(q):
+        return dict(TWO)
     j = find_junction(q)
     p = find_period(q, city_of(j) if j not in (None, 'unknown') else None)
     return settle(find_intent(q), j, p, find_direction(q))
@@ -248,8 +281,14 @@ def by_model(q, call):
 
 def checked(q, raw):
     """程序核对：模型填的路口、时段，要在原话里找得到影子；找不到就当没说。"""
+    if find_intent(q) == 'other':
+        return settle('other', None, None, None)       # 考后补：原话里明明在问预测、改灯，模型没听出来
+    if raw['intent'] != 'other' and more_than_one(q):
+        return dict(TWO)
     j, p, d = _none(raw['junction']), _none(raw['period']), _none(raw['direction'])
     seen = find_junction(q)
+    if seen == 'unknown':
+        j = 'unknown'                                  # 考后补：说的是别的城市
     if j not in (None, 'unknown') and seen is None and not _latin(q):
         j = None                                       # 原话没提路口，模型自己补的
     if seen not in (None, 'unknown') and j != seen:

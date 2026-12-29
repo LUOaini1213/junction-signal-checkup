@@ -756,7 +756,7 @@
    {
     "cars": 15,
     "short": 0.0,
-    "spare": 0.0025,
+    "spare": 0.0,
     "few": 0.4975
    },
    {
@@ -768,55 +768,55 @@
    {
     "cars": 25,
     "short": 0.0,
-    "spare": 0.045,
+    "spare": 0.03,
     "few": 0.06
    },
    {
     "cars": 30,
     "short": 0.0,
-    "spare": 0.095,
+    "spare": 0.0825,
     "few": 0.0225
    },
    {
     "cars": 40,
     "short": 0.0,
-    "spare": 0.335,
+    "spare": 0.29,
     "few": 0.0
    },
    {
     "cars": 50,
     "short": 0.0,
-    "spare": 0.5,
+    "spare": 0.455,
     "few": 0.0
    },
    {
     "cars": 60,
     "short": 0.0,
-    "spare": 0.6725,
+    "spare": 0.6225,
     "few": 0.0
    },
    {
     "cars": 80,
     "short": 0.0,
-    "spare": 0.84,
+    "spare": 0.795,
     "few": 0.0
    },
    {
     "cars": 100,
     "short": 0.0,
-    "spare": 0.9125,
+    "spare": 0.8925,
     "few": 0.0
    },
    {
     "cars": 120,
     "short": 0.0,
-    "spare": 0.9625,
+    "spare": 0.95,
     "few": 0.0
    },
    {
     "cars": 150,
     "short": 0.0,
-    "spare": 0.9775,
+    "spare": 0.97,
     "few": 0.0
    }
   ]

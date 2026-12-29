@@ -37,7 +37,9 @@
    "tool": 3,
    "junction": 1
   },
-  "answered_but_should_decline": [
+  "wrong_place": [
+   "J10",
+   "J12",
    "J21"
   ]
  },
@@ -79,10 +81,17 @@
    "tool": 3,
    "junction": 2
   },
-  "answered_but_should_decline": [
+  "wrong_place": [
+   "J03",
+   "J08",
+   "J09",
    "J13",
+   "J16",
+   "J17",
    "J21",
-   "J25"
+   "J23",
+   "J25",
+   "J35"
   ]
  },
  "model_checked": {
@@ -122,7 +131,9 @@
    "tool": 3,
    "junction": 1
   },
-  "answered_but_should_decline": [
+  "wrong_place": [
+   "J10",
+   "J12",
    "J13",
    "J21"
   ]

@@ -1,15 +1,15 @@
 {
  "found": 92,
  "missed": 11,
- "mean_abs_s": 1.23,
+ "mean_abs_s": 1.26,
  "median_s": 0.2,
  "within_2s": 0.8478,
- "worst_s": 11.2,
+ "worst_s": 10.9,
  "by_unit": {
   "L-0828|L1|SB|T": {
    "found": 8,
    "missed": 1,
-   "mean_abs_s": 1.96
+   "mean_abs_s": 2.06
   },
   "L-0828|L2|NB|T": {
    "found": 10,
@@ -39,7 +39,7 @@
   "L-0845|L1|SB|T": {
    "found": 9,
    "missed": 0,
-   "mean_abs_s": 0.62
+   "mean_abs_s": 0.86
   },
   "L-0845|L2|NB|T": {
    "found": 9,

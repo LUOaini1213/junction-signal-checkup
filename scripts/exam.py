@@ -1,8 +1,8 @@
-"""考试。由另一个人在冻结之后跑，亚特兰大只跑一次。
+"""考试。由另一个没有参与开发的 AI 助手在冻结之后跑，亚特兰大只跑一次（2026-12-29 已经跑过）。
 
     python scripts/exam.py traffic                         亚特兰大：标准答案、抽样、四种办法、绿灯开始时刻
     python scripts/exam.py questions 题目.jsonl [--limit 10] [--minutes 8]   大模型和规则各答一遍（要先拿大模型的锁，断了能续）
-    python scripts/exam.py score 答案.jsonl                 给 questions 的结果打分
+    python scripts/exam.py score 答案.jsonl                 给 questions 的结果打分（开发题用；封存题用更严的 score_sealed.py）
     python scripts/exam.py explain [--limit 10]            让大模型给亚特兰大的卡片写说明，程序核对（要拿锁）
     python scripts/exam.py tamper                          故意写错 20 个数字，看核对程序拦下几个
     python scripts/exam.py check-texts 文件.jsonl            核对考官自己写的错误说明

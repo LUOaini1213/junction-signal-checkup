@@ -1,51 +1,50 @@
-# 怎么考（给考官看）
+# 考试怎么考的，考完改了什么
 
-规则在标签 `frozen-before-exam` 冻结。考官不改 `checkup/`、`scripts/`、`mcp_server.py`、`docs/design.md`；脚本会检查，改过就不让考。
+考官是另一个没有参与开发的 AI 助手，2026-12-29 到 30。封存的题、标准答案和改错数字的做法，由又一个 AI 助手写，它没有看过这个仓库。没有真人参加。
 
-## 1. 亚特兰大，只跑一次
+## 考的是哪一版
 
-```
-python scripts/exam.py traffic
-```
+标签 `frozen-before-exam`，在单独的一份副本里跑。成绩都是那一版的，原样存在 `results/exam_*`，提交记录里紧跟在标签后面的那一次就是。
 
-大约一两分钟，不需要大模型。结果在 `results/exam_peachtree_*.json` 和 `results/cards_peachtree.json`，结论看 `exam_peachtree_report.json` 里的 `verdict`。跑过一次以后脚本会拒绝再跑。
-原始数据要先放好：`python scripts/download.py`。
+| 考什么 | 事先写好的及格线 | 结果 |
+|---|---|---|
+| 亚特兰大，18 个方向，五档比例各抽 200 次，只跑一次 | 说错不超过开口次数的 5% | 按周期算 1.8%，及格。但是没有一个方向真的绿灯不够，那句话没有考到 |
+| 和「满 15 辆才说」比 | 谁在 5% 以内又开口更多，就推荐谁 | 简单办法赢，4.97% 对 5% 的线 |
+| 40 道封存的中文题，只答一次 | 大模型要高过关键词规则 | 没过：23 比 25 |
+| 20 个改错的数字 | 全部拦下 | 20 个全拦下；没改错的句子要照固定说法写才放行 |
+| 只看车推算绿灯几点亮 | 不设线 | 平均差 1.95 秒 |
 
-## 2. 中文新题，只答一次
+40 道题用 `scripts/score_sealed.py` 打分，判法是出题的时候写好的，比开发时用的更严：一句话问两件事，两件都做到才算对。20 种改法写的时候没看过工具，有 8 种要用的数（每轮放走几辆、剩几辆、占比、加几秒）工具不报，按出题人写的办法或者最接近的数代替，每一条都记在 `results/exam_numbers.json` 的 `note` 里。
 
-题目文件每行一个 JSON：`{"id": "...", "question": "..."}`。
-答案文件每行一个 JSON：`{"id", "tool", "junction", "period", "direction", "action"}`。
+## 考官另外查了什么
 
-- `action`：`answer` 回答，`ask` 反问，`decline` 不做。
-- `tool`：`check_junction` 或「查路口」，`explain_reason` 或「看原因」，`write_checkup` 或「写体检单」。
-- `junction`：`P10`、`P11`、`P12`、`P14`（第 10、11、12、14 街）；洛杉矶是 `L1`（101 公路出口）、`L2`（环球影城路）、`L3`（主街）、`L4`（詹姆斯斯图尔特街）。写「第 11 街」「11th」「11」也认。
-- `period`：`P-1245`、`P-1600`、`L-0828`、`L-0845`。写「12:45-13:00」「下午四点」也认。
-- `direction`：车往哪边开，`NB` 往北，`SB` 往南，`EB` 往东，`WB` 往西；没有就写 `null`，写 `null` 的不查方向。
+- 另写一份不引用本项目代码的程序，从原始文件重算亚特兰大：标准答案 18 个全部一样（`scripts/independent_check.py`）。洛杉矶也另写程序重建变灯时刻（`scripts/independent_check_la.py`），18 个标准答案也一样，其中 3 个方向的「有富余几轮」差 1 到 2 轮，因为对钟的办法不同。
+- 两个时段有没有混：文件里的钟减去帧数，正好分成两个数，相差 3 小时 15 分。按太平洋时间算是 12:45 和 16:00，说明做数据的人没有换算成当地的东部时间；不影响用。
+- 变灯记录有没有对错方向：每个方向的过线时刻和 16 个文件各比一遍。对得最好的，要么就是它自己的文件，要么是绿灯更长、把它整个盖住的那个。
+- 有没有车排着队、录像结束还没过去，因此漏算：没有。
+- 新想 30 处代码错误，冻结的那一版漏了 10 处，补了测试。
 
-```
-python scripts/exam.py questions 题目.jsonl --cpu   # 要先拿大模型的锁；默认 8 分钟就停，再跑一次会接着答
-python scripts/exam.py score 答案.jsonl          # 不需要大模型
-```
+## 看过考题以后改了什么
 
-`--cpu` 让模型在处理器上跑。显卡被别的程序占满时，在显卡上一题要几分钟，在处理器上约 4 秒。显卡空着就可以不加。
+下面这些都不算进成绩。
 
-判分：`action` 要对；标准答案是 `answer` 的，工具、路口、时段也要对，写了方向的方向也要对。认不出来的写法会原样留在 `results/exam_questions_score.json` 的 `missed` 里，请先看一眼是不是写法问题。
+1. 说到别的城市（名单里的 29 个中文或英文名），就说没有数据。
+2. 说「打错了，是 11 街」的，听后说的那个。
+3. 一句话问两个路口或两个时段，先反问看哪一个。还是不能一次查两个。
+4. 「停车多久」不再当成找停车位。多认了几种问原因的说法和「体检」的错字。
+5. 原话在问明天、要改灯，大模型没听出来的，程序直接说不做。
+6. 改正 101 公路出口的黄灯秒数，见 [design.md](design.md) 最后一节。
 
-## 3. 故意写错的数字
+改完以后同一批题再算一次，见 `results/after_exam.json`。
 
-```
-python scripts/exam.py tamper                    # 程序自己造 20 条
-python scripts/exam.py check-texts 文件.jsonl     # 考官自己写
-```
-
-自己写的文件每行：`{"period", "junction", "direction", "move": "T 或 L", "share": 0.2, "text": "..."}`。要先跑完第 1 步，才有亚特兰大的卡片。
-
-## 4. 写进网页和说明
+## 自己重算一遍
 
 ```
-python scripts/build_page.py
-python scripts/update_readme.py
-python -m pytest -q
+python scripts/after_exam.py            # 用仓库里的小表，不需要原始数据和大模型
+python scripts/score_sealed.py          # 40 道题重新打分
+python scripts/check_numbers_sealed.py  # 20 种改法重新试
+python scripts/independent_check.py     # 要先下载原始数据，亚特兰大
+python scripts/independent_check_la.py  # 要先下载原始数据，洛杉矶
 ```
 
-加 `--rehearsal` 可以先用假数据彩排：`python scripts/exam.py traffic --rehearsal`，结果只写到 `data/work/`。
+想照原样再考一次：`git checkout frozen-before-exam`，那一版的 `docs/exam.md` 写了每一步。

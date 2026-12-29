@@ -1,0 +1,82 @@
+{
+ "labels_reproduced": true,
+ "summary_reproduced_from_draws": true,
+ "sealed_after_looking": {
+  "n": 40,
+  "rules": {
+   "right": 33,
+   "half": 2,
+   "wrong_place": [],
+   "by_group": {
+    "lookup": [
+     6,
+     7
+    ],
+    "call_and_decline": [
+     0,
+     2
+    ],
+    "ask_back": [
+     8,
+     8
+    ],
+    "report": [
+     5,
+     5
+    ],
+    "explain": [
+     7,
+     7
+    ],
+    "two_calls": [
+     0,
+     4
+    ],
+    "decline": [
+     7,
+     7
+    ]
+   }
+  },
+  "model_checked": {
+   "right": 27,
+   "half": 2,
+   "wrong_place": [],
+   "by_group": {
+    "lookup": [
+     3,
+     7
+    ],
+    "call_and_decline": [
+     0,
+     2
+    ],
+    "ask_back": [
+     7,
+     8
+    ],
+    "report": [
+     5,
+     5
+    ],
+    "explain": [
+     5,
+     7
+    ],
+    "two_calls": [
+     0,
+     4
+    ],
+    "decline": [
+     7,
+     7
+    ]
+   }
+  }
+ },
+ "dev_after_looking": {
+  "n": 64,
+  "rules": 63,
+  "model_checked": 63
+ }
+}

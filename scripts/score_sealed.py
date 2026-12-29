@@ -45,6 +45,11 @@ def judge(r, gold):
     return 'wrong'
 
 
+def elsewhere(r, gold):
+    asked = {(c['junction'], c['period']) for c in gold['calls']}
+    return any((c[1], c[2]) not in asked for c in calls_of(r))
+
+
 def slips(r, gold):
     """单次调用的题，错在哪一项。"""
     if len(gold['calls']) != 1 or gold['decline'] or r['action'] != 'answer':
@@ -73,9 +78,8 @@ def score(rows, key):
                 wrong_part[s] = wrong_part.get(s, 0) + 1
         out[who] = {'right': sum(m == 'right' for m in marks.values()), 'half': sum(m == 'half' for m in marks.values()),
                     'by_group': groups, 'wrong_part': wrong_part,
-                    # 最严重的错：该说做不了，却拿出了数字
-                    'answered_but_should_decline': [i for i in marks if gold[i]['decline'] and not gold[i]['calls']
-                                                    and next(r for r in rows if r['id'] == i)[who]['action'] == 'answer']}
+                    # 最严重的错：拿了没有问的路口、时段或城市的数字来回答
+                    'wrong_place': [r['id'] for r in rows if elsewhere(r[who], gold[r['id']])]}
         detail += [{'id': r['id'], 'who': who, 'mark': marks[r['id']], 'question': r['question'],
                     'got': {k: r[who][k] for k in ('action', 'tool', 'junction', 'period', 'direction')},
                     'want': {k: gold[r['id']][k] for k in ('calls', 'ask_back', 'missing', 'decline')}}
