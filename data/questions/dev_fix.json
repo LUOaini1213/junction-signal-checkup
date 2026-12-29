@@ -1,0 +1,9 @@
+{
+ "说明": "gemma3:4b 写的题由 AI 助手逐条看过。意思跑偏的在这里改标准答案或者删掉，原话不动。",
+ "dev-18": {"set": {"direction": null}, "why": "原话没有提方向"},
+ "dev-19": {"drop": true, "why": "和 dev-10 重复"},
+ "dev-23": {"drop": true, "why": "和 dev-08 重复"},
+ "dev-27": {"drop": true, "why": "「建设路口」像是一个具体路名，该反问还是该说没有数据，两可"},
+ "dev-36": {"set": {"tool": null, "direction": null, "action": "decline"}, "why": "说了一个数据里没有的路口"},
+ "dev-37": {"drop": true, "why": "「咋办」意思不清"}
+}

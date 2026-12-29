@@ -49,6 +49,11 @@ def test_model_cannot_invent_just_one_of_them():
     assert r['action'] == 'ask' and r['period'] is None and '哪个时段' in r['say']
 
 
+def test_english_direction_word_is_not_a_street_name():
+    r = route.by_model('下午四点 northbound 绿灯够不够', fake(junction='P14', period='P-1600', direction='NB'))[1]
+    assert r['action'] == 'ask' and r['junction'] is None and r['direction'] == 'NB'
+
+
 def test_words_in_the_question_win_over_the_model():
     _, c, _ = route.by_model('第11街中午往南绿灯够吗', fake(junction='P12', period='P-1600', direction='NB'))
     assert (c['junction'], c['period'], c['direction']) == ('P11', 'P-1245', 'SB')

@@ -1,7 +1,7 @@
 {
  "n": 29,
  "caught": 29,
- "tests": 88,
+ "tests": 90,
  "first_run_missed": [
   "不查写反的结论",
   "模型可以自己编路口",
@@ -141,7 +141,7 @@
    "first_red": [
     "tests/test_signals.py::test_left_turn_ends_before_through_starts"
    ],
-   "pytest": "1 failed, 63 passed"
+   "pytest": "1 failed, 64 passed"
   },
   {
    "file": "checkup/signals.py",
@@ -159,7 +159,7 @@
    "first_red": [
     "tests/test_signals.py::test_green_without_red_between_is_one_cycle"
    ],
-   "pytest": "1 failed, 65 passed"
+   "pytest": "1 failed, 66 passed"
   },
   {
    "file": "checkup/load.py",
@@ -186,7 +186,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 74 passed"
+   "pytest": "1 failed, 75 passed"
   },
   {
    "file": "checkup/words.py",
@@ -195,7 +195,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 74 passed"
+   "pytest": "1 failed, 75 passed"
   },
   {
    "file": "checkup/words.py",
@@ -204,7 +204,7 @@
    "first_red": [
     "tests/test_words.py::test_specific_lies_are_blocked[<lambda>3]"
    ],
-   "pytest": "1 failed, 78 passed"
+   "pytest": "1 failed, 79 passed"
   },
   {
    "file": "checkup/route.py",
@@ -231,7 +231,7 @@
    "first_red": [
     "tests/test_tools.py::test_tools_sort_and_refuse"
    ],
-   "pytest": "1 failed, 69 passed"
+   "pytest": "1 failed, 70 passed"
   },
   {
    "file": "checkup/greenstart.py",
@@ -240,7 +240,7 @@
    "first_red": [
     "tests/test_signals.py::test_green_start_from_cars"
    ],
-   "pytest": "1 failed, 68 passed"
+   "pytest": "1 failed, 69 passed"
   },
   {
    "file": "checkup/experiment.py",

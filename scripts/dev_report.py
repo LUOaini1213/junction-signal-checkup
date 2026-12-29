@@ -32,6 +32,7 @@ def main():
             if m['who'] != 'model_only':
                 print('   ', m['who'], m['question'], m['got'], '应为', m['want'])
     out['hand_first_prompt'] = short(exam.score(RESULTS / 'dev_answers_hand_prompt1.jsonl', Q / 'dev_hand.jsonl'))
+    out['gemma_first_round'] = short(exam.score(RESULTS / 'dev_answers_gemma_round1.jsonl', Q / 'dev_gemma.jsonl'))
     out['total'] = {w: sum(out[k][w] for k in SETS) for w in ('n', 'rules', 'model_only', 'model_checked')}
     save(RESULTS / 'dev_questions_score.json', out)
 

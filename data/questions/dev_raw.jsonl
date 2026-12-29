@@ -1,3 +1,44 @@
 {"id": "dev-01", "question": ":12:45-13:00时，第11街路口往南车流量绿灯够吗？", "tool": "check_junction", "junction": "P11", "period": "P-1245", "direction": "SB", "action": "answer"}
 {"id": "dev-02", "question": "101 公路出口那个路口，08:28 到 08:45 那个时间段的配时方案，究竟是怎么想出来的啊？", "tool": "explain_reason", "junction": "L1", "period": "L-0828", "direction": null, "action": "answer"}
 {"id": "dev-03", "question": "环球影城路口早上八点五十左右的红绿灯配时数据报告能查到吗？", "tool": "write_checkup", "junction": "L2", "period": "L-0845", "direction": null, "action": "answer"}
+{"id": "dev-04", "question": "101 公路出口那个路口，08:28 到 08:45 期间往北开的车，绿灯时长够不够用啊？", "tool": "check_junction", "junction": "L1", "period": "L-0828", "direction": "NB", "action": "answer"}
+{"id": "dev-05", "question": "环球影城路路口，08:45 到 09:00 这段时间往南开的车，这个配时方案的依据是什么？", "tool": "explain_reason", "junction": "L2", "period": "L-0845", "direction": "SB", "action": "answer"}
+{"id": "dev-06", "question": "环球影城路口，08:28-08:45，北向车辆体检单？", "tool": "write_checkup", "junction": "L2", "period": "L-0828", "direction": "NB", "action": "answer"}
+{"id": "dev-07", "question": "12:45 到 13:00，第 12 街路口绿灯时长够用吗？", "tool": "check_junction", "junction": "P12", "period": "P-1245", "direction": null, "action": "answer"}
+{"id": "dev-08", "question": "环球影城路路口，08:28 到 08:45 这个时间段的红绿灯配时方案，究竟是怎么想出来的啊？", "tool": "explain_reason", "junction": "L2", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-09", "question": "101 公路出口那个路口，早上八点五十左右，只关心往北开的车，能不能给我一份红绿灯配时检查的报告啊？", "tool": "write_checkup", "junction": "L1", "period": "L-0845", "direction": "NB", "action": "answer"}
+{"id": "dev-10", "question": "詹姆斯斯图尔特街路口早上八点半绿灯时长够吗？", "tool": "check_junction", "junction": "L4", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-11", "question": "主街路口早上八点五十，为什么只给往南开的车绿？", "tool": "explain_reason", "junction": "L3", "period": "L-0845", "direction": "SB", "action": "answer"}
+{"id": "dev-12", "question": "请提供主街路口早上八点半左右的体检单吧。", "tool": "write_checkup", "junction": "L3", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-13", "question": "10街路口12:45-13:00那个往北开的，绿灯够长吗？", "tool": "check_junction", "junction": "P10", "period": "P-1245", "direction": "NB", "action": "answer"}
+{"id": "dev-14", "question": "詹姆斯斯图尔特街路口早上八点五十左右，往北开的车红绿灯配时，这个结论是怎么得出来的，依据是什么？", "tool": "explain_reason", "junction": "L4", "period": "L-0845", "direction": "NB", "action": "answer"}
+{"id": "dev-15", "question": "请问您能提供一下环球影城路路口，在08:28到08:45这段时间红绿灯配时的数据报告吗？", "tool": "write_checkup", "junction": "L2", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-16", "question": "詹姆斯斯图尔特街路口早上八点五十左右绿灯时间够不够用啊？", "tool": "check_junction", "junction": "L4", "period": "L-0845", "direction": null, "action": "answer"}
+{"id": "dev-17", "question": "第 12 街路口，16:00 到 16:15 这个时间段只观察往南开的车，你为什么会得出这个红绿灯配时结论呢？", "tool": "explain_reason", "junction": "P12", "period": "P-1600", "direction": "SB", "action": "answer"}
+{"id": "dev-18", "question": "请问一下，您那边有没有第 14 街路口 16:00 到 16:15 的红绿灯配时体检单或者报告？", "tool": "write_checkup", "junction": "P14", "period": "P-1600", "direction": "SB", "action": "answer"}
+{"id": "dev-19", "question": "詹姆斯斯图尔特街路口早上八点半绿灯时长够吗？", "tool": "check_junction", "junction": "L4", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-20", "question": "詹姆斯斯图尔特街路口在08:28到08:45这段时间红绿灯配时方案的依据是什么，我到底要怎么解释给别人听啊？", "tool": "explain_reason", "junction": "L4", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-21", "question": "麻烦你帮我看看一下第 10 街路口，16:00 到 16:15 期间，只关注往南开车辆的红绿灯配时，能不能提供一份相关的体检单或者报告？", "tool": "write_checkup", "junction": "P10", "period": "P-1600", "direction": "SB", "action": "answer"}
+{"id": "dev-22", "question": "下午四点，在第 14 街路口绿灯到底够不够用吗？", "tool": "check_junction", "junction": "P14", "period": "P-1600", "direction": null, "action": "answer"}
+{"id": "dev-23", "question": "环球影城路路口，08:28 到 08:45 这个时间段的红绿灯配时方案，究竟是怎么想出来的啊？", "tool": "explain_reason", "junction": "L2", "period": "L-0828", "direction": null, "action": "answer"}
+{"id": "dev-24", "question": "12街路口中午查红绿灯的报告，看看南下车有没有问题呗？", "tool": "write_checkup", "junction": "P12", "period": "P-1245", "direction": "SB", "action": "answer"}
+{"id": "dev-25", "question": "早上八点五十左右，南边往南开的车绿灯够不夠用啊？", "tool": "check_junction", "junction": null, "period": "L-0845", "direction": "SB", "action": "ask"}
+{"id": "dev-26", "question": "101 公路出口那个路口，你为什么会得出这个红绿灯配时结论？", "tool": "explain_reason", "junction": "L1", "period": null, "direction": null, "action": "ask"}
+{"id": "dev-27", "question": "请提供一下建设路口体检单或报告吧。", "tool": "write_checkup", "junction": null, "period": null, "direction": null, "action": "ask"}
+{"id": "dev-28", "question": "16点到16点半，那个路口的绿灯时长够吗？", "tool": "check_junction", "junction": null, "period": "P-1600", "direction": null, "action": "ask"}
+{"id": "dev-29", "question": "请问一下，关于第 14 街路口红绿灯配时，针对往北开的车，您是如何得出这个结论的？", "tool": "explain_reason", "junction": "P14", "period": null, "direction": "NB", "action": "ask"}
+{"id": "dev-30", "question": "那个，最近有没有XX路口和XX路口红灯配时的体检报告？", "tool": "write_checkup", "junction": null, "period": null, "direction": null, "action": "ask"}
+{"id": "dev-31", "question": "早上八点半左右，那个十字路口的绿灯时长够吗？", "tool": "check_junction", "junction": null, "period": "L-0828", "direction": null, "action": "ask"}
+{"id": "dev-32", "question": "请问一下，关于第 10 街路口红绿灯配时，针对往南开车辆的调整，您是怎么考虑的？", "tool": "explain_reason", "junction": "P10", "period": null, "direction": "SB", "action": "ask"}
+{"id": "dev-33", "question": "请提供一下XX路口的体检单吧。", "tool": "write_checkup", "junction": null, "period": null, "direction": "NB", "action": "ask"}
+{"id": "dev-34", "question": "下午四点， northbound 的车辆，绿灯时长够不够用吗？", "tool": "check_junction", "junction": null, "period": "P-1600", "direction": "NB", "action": "ask"}
+{"id": "dev-35", "question": "您好，请问环球影城路路口红绿灯配时方案，您是如何根据往北开车辆的流量来确定的呢？", "tool": "explain_reason", "junction": "L2", "period": null, "direction": "NB", "action": "ask"}
+{"id": "dev-36", "question": "请提供一下朝阳门十字路口最近的体检单或者报告吧？", "tool": "write_checkup", "junction": null, "period": null, "direction": "NB", "action": "ask"}
+{"id": "dev-37", "question": "XX路口绿灯改长五秒咋办？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-38", "question": "那个朝阳路和东daq路路口，绿灯亮了之后，平时车多能少等几秒啊？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-39", "question": "万福路与建设路，晚上八点时，直行优先可以吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-40", "question": "明天上午高峰期，朝阳路和东daq西路路口，这段路段预计会比较拥堵吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-41", "question": "13 街路口中午的绿灯时间够吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-42", "question": "11街路口晚上九点绿灯配时够吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-43", "question": "请您能帮我模拟一下位于天安门广场的红绿灯配时方案，在2024年5月16日 10:00 - 11:00 的时间段内运行一次吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}
+{"id": "dev-44", "question": "请问，您知道在今天早上在建设路和解放路的十字路口附近，有什么可以停车的地方吗？", "tool": null, "junction": null, "period": null, "direction": null, "action": "decline"}

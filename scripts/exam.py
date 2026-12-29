@@ -140,7 +140,7 @@ def same(got, gold):
 
 def score(answers, key):
     gold = {str(r['id']): tidy(r) for r in map(json.loads, filter(str.strip, open(key, encoding='utf-8-sig')))}
-    rows = [json.loads(x) for x in open(answers, encoding='utf-8') if x.strip()]
+    rows = [r for r in (json.loads(x) for x in open(answers, encoding='utf-8') if x.strip()) if str(r['id']) in gold]
     out = {'n': len(gold), 'answered': len(rows)}
     miss = []
     for who in ('rules', 'model_only', 'model_checked'):
