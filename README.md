@@ -64,7 +64,7 @@ python -m pytest -q
 想从原始数据开始：先跑 `python scripts/download.py`（约 236 MB，免登录），再跑 `python scripts/run_all.py --raw`。
 大模型那部分要本机装 Ollama 和 qwen3.5:4b，见 `scripts/ask_run.py` 和 `scripts/explain_run.py`。
 
-测试一共 0 个。为了确认测试真的会报错，故意改坏 0 处代码，0 处都有测试变红（第一次跑时有 0 处没被发现，补了测试再整套重跑），记录在 `results/mutation.json`。
+测试一共 88 个。为了确认测试真的会报错，故意改坏 29 处代码，29 处都有测试变红（第一次跑时有 3 处没被发现，补了测试再整套重跑），记录在 `results/mutation.json`。
 
 ## 哪些地方不能信
 

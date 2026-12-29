@@ -1,0 +1,273 @@
+{
+ "n": 29,
+ "caught": 29,
+ "tests": 88,
+ "first_run_missed": [
+  "不查写反的结论",
+  "模型可以自己编路口",
+  "对照办法的对错算反"
+ ],
+ "rows": [
+  {
+   "file": "checkup/cycles.py",
+   "what": "最后几秒才停下的车也算没放完",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_stopping_in_last_ten_seconds_is_not_a_failure"
+   ],
+   "pytest": "1 failed, 3 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "黄灯过线也算没过去",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_two_seconds_of_grace_after_yellow"
+   ],
+   "pytest": "1 failed, 4 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "减速通过的车也当成有富余",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_free_car_needs_fifteen_seconds_left_and_no_slowing"
+   ],
+   "pytest": "1 failed, 5 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "红灯不完整的周期也算",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_cycle_needs_whole_red_inside_recording"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "两个时段的周期重叠",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_period_edges_do_not_overlap"
+   ],
+   "pytest": "1 failed, 1 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "绿灯不够多要一个周期",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_need_and_verdict_edges"
+   ],
+   "pytest": "1 failed, 7 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "有两轮没放完还说有空",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_need_and_verdict_edges"
+   ],
+   "pytest": "1 failed, 7 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "看不到排队的方向也判断",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_blind_direction_is_never_judged"
+   ],
+   "pytest": "1 failed, 8 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "去掉「其实有两轮没放完」这一问",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_lucky_miss_by_hand"
+   ],
+   "pytest": "1 failed, 10 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "说不够少要一个周期",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_short_needs_three_different_cycles"
+   ],
+   "pytest": "1 failed, 11 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "亲眼看到没放完还说有空",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_spare_needs_eight_of_nine"
+   ],
+   "pytest": "1 failed, 12 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "后面还有排队车也算有富余",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_cycle_table_priority"
+   ],
+   "pytest": "1 failed, 17 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "车太少时不说车太少",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_short_needs_three_different_cycles"
+   ],
+   "pytest": "1 failed, 11 passed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "界线放松到 0.20",
+   "caught": true,
+   "first_red": [
+    "tests/test_decide.py::test_short_needs_three_different_cycles"
+   ],
+   "pytest": "1 failed, 11 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "左转绿灯忘了黄灯和全红",
+   "caught": true,
+   "first_red": [
+    "tests/test_signals.py::test_left_turn_ends_before_through_starts"
+   ],
+   "pytest": "1 failed, 63 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "开头那段绿灯丢了，少一个周期",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_known_answers"
+   ],
+   "pytest": "1 failed, 21 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "中间没有红灯也拆成两个周期",
+   "caught": true,
+   "first_red": [
+    "tests/test_signals.py::test_green_without_red_between_is_one_cycle"
+   ],
+   "pytest": "1 failed, 65 passed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "时间单位读错",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_known_answers"
+   ],
+   "pytest": "1 failed, 21 passed"
+  },
+  {
+   "file": "checkup/sample.py",
+   "what": "抽车比例翻倍",
+   "caught": true,
+   "first_red": [
+    "tests/test_results.py::test_first_draws_are_reproduced"
+   ],
+   "pytest": "1 failed, 31 passed"
+  },
+  {
+   "file": "checkup/words.py",
+   "what": "不查数字",
+   "caught": true,
+   "first_red": [
+    "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
+   ],
+   "pytest": "1 failed, 74 passed"
+  },
+  {
+   "file": "checkup/words.py",
+   "what": "不查中文数字",
+   "caught": true,
+   "first_red": [
+    "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
+   ],
+   "pytest": "1 failed, 74 passed"
+  },
+  {
+   "file": "checkup/words.py",
+   "what": "不查写反的结论",
+   "caught": true,
+   "first_red": [
+    "tests/test_words.py::test_specific_lies_are_blocked[<lambda>3]"
+   ],
+   "pytest": "1 failed, 78 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "模型可以自己编路口",
+   "caught": true,
+   "first_red": [
+    "tests/test_route.py::test_model_cannot_invent_just_one_of_them"
+   ],
+   "pytest": "1 failed, 56 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "缺路口也硬答",
+   "caught": true,
+   "first_red": [
+    "tests/test_route.py::test_rules[\\u7eff\\u706f\\u591f\\u4e0d\\u591f\\u554a-want5]"
+   ],
+   "pytest": "1 failed, 43 passed"
+  },
+  {
+   "file": "checkup/tools.py",
+   "what": "清单不排序",
+   "caught": true,
+   "first_red": [
+    "tests/test_tools.py::test_tools_sort_and_refuse"
+   ],
+   "pytest": "1 failed, 69 passed"
+  },
+  {
+   "file": "checkup/greenstart.py",
+   "what": "忘了减反应时间",
+   "caught": true,
+   "first_red": [
+    "tests/test_signals.py::test_green_start_from_cars"
+   ],
+   "pytest": "1 failed, 68 passed"
+  },
+  {
+   "file": "checkup/experiment.py",
+   "what": "对照办法的对错算反",
+   "caught": true,
+   "first_red": [
+    "tests/test_results.py::test_summary_matches_draws"
+   ],
+   "pytest": "1 failed, 32 passed"
+  },
+  {
+   "file": "scripts/exam.py",
+   "what": "冻结后改过规则也照考",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_exam_refuses_changed_rules"
+   ],
+   "pytest": "1 failed, 24 passed"
+  },
+  {
+   "file": "scripts/exam.py",
+   "what": "不单看「绿灯不够」",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_verdict_follows_the_written_line"
+   ],
+   "pytest": "1 failed, 25 passed"
+  }
+ ]
+}
