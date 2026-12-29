@@ -1,0 +1,800 @@
+{
+ "alphas": [
+  0.2,
+  0.1,
+  0.05,
+  0.02
+ ],
+ "least": [
+  3,
+  5,
+  8,
+  10,
+  15,
+  20,
+  30,
+  40
+ ],
+ "pick": {
+  "甲": 0.02,
+  "甲_least_both": null,
+  "甲_least_real_only": 15,
+  "乙": 0.02,
+  "乙_least_both": null,
+  "乙_least_real_only": 3
+ },
+ "final_alpha": 0.02,
+ "final_least": 15,
+ "config_alpha": 0.02,
+ "config_least": 15,
+ "table": {
+  "甲|a=0.2": {
+   "spoke_share": 0.2808,
+   "spoke": 2527,
+   "wrong": 3,
+   "wrong_share": 0.0012,
+   "said_short": 3,
+   "wrong_short": 3,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0883,
+     "wrong_share": 0.0189
+    },
+    "0.05": {
+     "spoke_share": 0.1461,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2722,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4372,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.46,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.2283,
+   "worst_mix": "9 个周期，没放完的少一个，其余有富余，抽 20%"
+  },
+  "甲|a=0.1": {
+   "spoke_share": 0.2658,
+   "spoke": 2392,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0533,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1311,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2656,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4333,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.4456,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.2283,
+   "worst_mix": "9 个周期，没放完的少一个，其余有富余，抽 20%"
+  },
+  "甲|a=0.05": {
+   "spoke_share": 0.2173,
+   "spoke": 1956,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0528,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1189,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2033,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.3439,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.3678,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.155,
+   "worst_mix": "7 个周期，其余全有富余，两个没放完，抽 10%"
+  },
+  "甲|a=0.02": {
+   "spoke_share": 0.1557,
+   "spoke": 1401,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.02,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.0933,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.1372,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.2356,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.2922,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.0483,
+   "worst_mix": "7 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=3": {
+   "spoke_share": 0.364,
+   "spoke": 3276,
+   "wrong": 32,
+   "wrong_share": 0.0098,
+   "said_short": 30,
+   "wrong_short": 30,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.19,
+     "wrong_share": 0.0468
+    },
+    "0.05": {
+     "spoke_share": 0.1983,
+     "wrong_share": 0.028
+    },
+    "0.1": {
+     "spoke_share": 0.3144,
+     "wrong_share": 0.0106
+    },
+    "0.2": {
+     "spoke_share": 0.5239,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5933,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=5": {
+   "spoke_share": 0.3346,
+   "spoke": 3011,
+   "wrong": 20,
+   "wrong_share": 0.0066,
+   "said_short": 18,
+   "wrong_short": 18,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1578,
+     "wrong_share": 0.0211
+    },
+    "0.05": {
+     "spoke_share": 0.1956,
+     "wrong_share": 0.0227
+    },
+    "0.1": {
+     "spoke_share": 0.3022,
+     "wrong_share": 0.011
+    },
+    "0.2": {
+     "spoke_share": 0.4806,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5367,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=8": {
+   "spoke_share": 0.3168,
+   "spoke": 2851,
+   "wrong": 10,
+   "wrong_share": 0.0035,
+   "said_short": 10,
+   "wrong_short": 10,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0983,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1917,
+     "wrong_share": 0.0116
+    },
+    "0.1": {
+     "spoke_share": 0.3022,
+     "wrong_share": 0.011
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5172,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=10": {
+   "spoke_share": 0.3089,
+   "spoke": 2780,
+   "wrong": 5,
+   "wrong_share": 0.0018,
+   "said_short": 5,
+   "wrong_short": 5,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0656,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1872,
+     "wrong_share": 0.0059
+    },
+    "0.1": {
+     "spoke_share": 0.3006,
+     "wrong_share": 0.0055
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5167,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=15": {
+   "spoke_share": 0.2916,
+   "spoke": 2624,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0089,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1589,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2989,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5167,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=20": {
+   "spoke_share": 0.2818,
+   "spoke": 2536,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1206,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2972,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5167,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=30": {
+   "spoke_share": 0.2488,
+   "spoke": 2239,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.0217,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2311,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5167,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "甲|N=40": {
+   "spoke_share": 0.2236,
+   "spoke": 2012,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 0,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.0011,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.1278,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4722,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5167,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.58,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|a=0.2": {
+   "spoke_share": 0.3274,
+   "spoke": 2947,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 247,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1056,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1978,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3622,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4583,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5133,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.1867,
+   "worst_mix": "9 个周期，有富余的少一个，其余刚好，抽 20%"
+  },
+  "乙|a=0.1": {
+   "spoke_share": 0.3174,
+   "spoke": 2857,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 245,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0789,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1822,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3617,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4572,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5072,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.175,
+   "worst_mix": "9 个周期，其余全有富余，两个没放完，抽 10%"
+  },
+  "乙|a=0.05": {
+   "spoke_share": 0.284,
+   "spoke": 2556,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 244,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0772,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1561,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.295,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4217,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.47,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.1383,
+   "worst_mix": "7 个周期，有富余的少一个，其余刚好，抽 30%"
+  },
+  "乙|a=0.02": {
+   "spoke_share": 0.2256,
+   "spoke": 2030,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 244,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0356,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1078,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.205,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.3561,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.4233,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.0317,
+   "worst_mix": "7 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=3": {
+   "spoke_share": 0.3928,
+   "spoke": 3535,
+   "wrong": 2,
+   "wrong_share": 0.0006,
+   "said_short": 275,
+   "wrong_short": 2,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1828,
+     "wrong_share": 0.0061
+    },
+    "0.05": {
+     "spoke_share": 0.2267,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3872,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5433,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.6239,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=5": {
+   "spoke_share": 0.3769,
+   "spoke": 3392,
+   "wrong": 2,
+   "wrong_share": 0.0006,
+   "said_short": 264,
+   "wrong_short": 2,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1717,
+     "wrong_share": 0.0065
+    },
+    "0.05": {
+     "spoke_share": 0.2233,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3761,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5133,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.6,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=8": {
+   "spoke_share": 0.3619,
+   "spoke": 3257,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 253,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1306,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.22,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3761,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5028,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.58,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=10": {
+   "spoke_share": 0.3543,
+   "spoke": 3189,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 246,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.1028,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.215,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3761,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5028,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.575,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=15": {
+   "spoke_share": 0.3374,
+   "spoke": 3037,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 239,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.035,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.2,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.375,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5028,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5744,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=20": {
+   "spoke_share": 0.3219,
+   "spoke": 2897,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 226,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0022,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.1622,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3678,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5028,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5744,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=30": {
+   "spoke_share": 0.2982,
+   "spoke": 2684,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 209,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.0744,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.3417,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.5006,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5744,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  },
+  "乙|N=40": {
+   "spoke_share": 0.2543,
+   "spoke": 2289,
+   "wrong": 0,
+   "wrong_share": 0.0,
+   "said_short": 162,
+   "wrong_short": 0,
+   "by_rate": {
+    "0.02": {
+     "spoke_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "0.05": {
+     "spoke_share": 0.0106,
+     "wrong_share": 0.0
+    },
+    "0.1": {
+     "spoke_share": 0.2122,
+     "wrong_share": 0.0
+    },
+    "0.2": {
+     "spoke_share": 0.4744,
+     "wrong_share": 0.0
+    },
+    "0.3": {
+     "spoke_share": 0.5744,
+     "wrong_share": 0.0
+    }
+   },
+   "worst_case": 0.5017,
+   "worst_mix": "10 个周期，其余全有富余，两个没放完，抽 20%"
+  }
+ }
+}

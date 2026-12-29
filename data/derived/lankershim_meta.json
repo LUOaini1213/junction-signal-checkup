@@ -1,0 +1,31 @@
+{
+ "visible_ft": {
+  "L1|NB": 15.0,
+  "L1|SB": 261.0,
+  "L2|NB": 265.0,
+  "L2|SB": 544.0,
+  "L3|NB": 559.0,
+  "L3|SB": 381.0,
+  "L4|NB": 370.0,
+  "L4|SB": 78.0
+ },
+ "signal_fit": {
+  "L1": {
+   "shift_s": 1.5,
+   "share_crossing_in_red": 0.0275
+  },
+  "L2": {
+   "shift_s": -29.75,
+   "share_crossing_in_red": 0.0287
+  },
+  "L3": {
+   "shift_s": -18.25,
+   "share_crossing_in_red": 0.0193
+  },
+  "L4": {
+   "shift_s": -28.0,
+   "share_crossing_in_red": 0.0313
+  }
+ },
+ "cars": 2442
+}

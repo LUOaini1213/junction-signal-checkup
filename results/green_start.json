@@ -1,0 +1,70 @@
+{
+ "found": 92,
+ "missed": 11,
+ "mean_abs_s": 1.23,
+ "median_s": 0.2,
+ "within_2s": 0.8478,
+ "worst_s": 11.2,
+ "by_unit": {
+  "L-0828|L1|SB|T": {
+   "found": 8,
+   "missed": 1,
+   "mean_abs_s": 1.96
+  },
+  "L-0828|L2|NB|T": {
+   "found": 10,
+   "missed": 0,
+   "mean_abs_s": 0.73
+  },
+  "L-0828|L2|SB|T": {
+   "found": 9,
+   "missed": 1,
+   "mean_abs_s": 0.89
+  },
+  "L-0828|L3|NB|T": {
+   "found": 5,
+   "missed": 2,
+   "mean_abs_s": 0.66
+  },
+  "L-0828|L3|SB|T": {
+   "found": 5,
+   "missed": 2,
+   "mean_abs_s": 0.34
+  },
+  "L-0828|L4|NB|T": {
+   "found": 7,
+   "missed": 3,
+   "mean_abs_s": 1.46
+  },
+  "L-0845|L1|SB|T": {
+   "found": 9,
+   "missed": 0,
+   "mean_abs_s": 0.62
+  },
+  "L-0845|L2|NB|T": {
+   "found": 9,
+   "missed": 0,
+   "mean_abs_s": 1.23
+  },
+  "L-0845|L2|SB|T": {
+   "found": 8,
+   "missed": 1,
+   "mean_abs_s": 0.9
+  },
+  "L-0845|L3|NB|T": {
+   "found": 7,
+   "missed": 0,
+   "mean_abs_s": 2.11
+  },
+  "L-0845|L3|SB|T": {
+   "found": 6,
+   "missed": 1,
+   "mean_abs_s": 0.62
+  },
+  "L-0845|L4|NB|T": {
+   "found": 9,
+   "missed": 0,
+   "mean_abs_s": 2.69
+  }
+ }
+}

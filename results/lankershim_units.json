@@ -1,0 +1,2290 @@
+[
+ {
+  "id": "L-0828|L1|NB|T",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "NB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L1|NB|L",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "NB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L1|SB|T",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 367,
+  "K": 9,
+  "F": 1,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 3.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 15.4,
+    "green": 31.5,
+    "end": 111.5,
+    "green_s": 80.0,
+    "served": 30,
+    "left": 1,
+    "spare_s": -2.9,
+    "kind": "fail"
+   },
+   {
+    "cycle": 1,
+    "red": 115.4,
+    "green": 140.5,
+    "end": 211.5,
+    "green_s": 71.0,
+    "served": 33,
+    "left": 0,
+    "spare_s": 52.7,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 215.4,
+    "green": 237.5,
+    "end": 311.5,
+    "green_s": 74.0,
+    "served": 24,
+    "left": 0,
+    "spare_s": 68.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 315.4,
+    "green": 331.5,
+    "end": 511.5,
+    "green_s": 180.0,
+    "served": 93,
+    "left": 0,
+    "spare_s": 164.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 515.4,
+    "green": 532.5,
+    "end": 611.5,
+    "green_s": 79.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 65.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 615.4,
+    "green": 643.5,
+    "end": 711.5,
+    "green_s": 68.0,
+    "served": 35,
+    "left": 0,
+    "spare_s": 57.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 715.4,
+    "green": 732.5,
+    "end": 811.5,
+    "green_s": 79.0,
+    "served": 38,
+    "left": 0,
+    "spare_s": 69.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 815.4,
+    "green": 831.5,
+    "end": 911.5,
+    "green_s": 80.0,
+    "served": 47,
+    "left": 0,
+    "spare_s": -2.3,
+    "kind": "tight"
+   },
+   {
+    "cycle": 8,
+    "red": 915.4,
+    "green": 942.5,
+    "end": 1011.5,
+    "green_s": 69.0,
+    "served": 30,
+    "left": 0,
+    "spare_s": 52.8,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L1|SB|L",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "SB",
+  "move": "L",
+  "status": "no_signal"
+ },
+ {
+  "id": "L-0828|L1|EB|T",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L1|EB|L",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L1|WB|T",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L1|WB|L",
+  "period": "L-0828",
+  "junction": "L1",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L2|NB|T",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 274,
+  "K": 10,
+  "F": 0,
+  "S": 3,
+  "truth": "unsure",
+  "mean_wait": 23.8,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 19.2,
+    "green": 85.2,
+    "end": 115.2,
+    "green_s": 30.0,
+    "served": 22,
+    "left": 0,
+    "spare_s": 16.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 119.2,
+    "green": 161.2,
+    "end": 215.2,
+    "green_s": 54.0,
+    "served": 27,
+    "left": 0,
+    "spare_s": 40.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 219.2,
+    "green": 284.2,
+    "end": 315.2,
+    "green_s": 31.0,
+    "served": 30,
+    "left": 0,
+    "spare_s": 5.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 3,
+    "red": 319.2,
+    "green": 385.2,
+    "end": 415.2,
+    "green_s": 30.0,
+    "served": 18,
+    "left": 0,
+    "spare_s": 6.5,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 419.2,
+    "green": 481.2,
+    "end": 515.2,
+    "green_s": 34.0,
+    "served": 27,
+    "left": 0,
+    "spare_s": 10.7,
+    "kind": "tight"
+   },
+   {
+    "cycle": 5,
+    "red": 519.2,
+    "green": 580.2,
+    "end": 615.2,
+    "green_s": 35.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 8.9,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 619.2,
+    "green": 684.2,
+    "end": 715.2,
+    "green_s": 31.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 8.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 7,
+    "red": 719.2,
+    "green": 783.2,
+    "end": 815.2,
+    "green_s": 32.0,
+    "served": 29,
+    "left": 0,
+    "spare_s": 15.2,
+    "kind": "slack"
+   },
+   {
+    "cycle": 8,
+    "red": 819.2,
+    "green": 884.2,
+    "end": 915.2,
+    "green_s": 31.0,
+    "served": 26,
+    "left": 0,
+    "spare_s": 10.8,
+    "kind": "tight"
+   },
+   {
+    "cycle": 9,
+    "red": 919.2,
+    "green": 983.2,
+    "end": 1015.2,
+    "green_s": 32.0,
+    "served": 33,
+    "left": 0,
+    "spare_s": 12.6,
+    "kind": "tight"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L2|NB|L",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "NB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 13,
+  "K": 7,
+  "F": 0,
+  "S": 1,
+  "truth": "unsure",
+  "mean_wait": 13.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 145.2,
+    "green": 260.2,
+    "end": 279.2,
+    "green_s": 19.0,
+    "served": 3,
+    "left": 0,
+    "spare_s": 8.2,
+    "kind": "tight"
+   },
+   {
+    "cycle": 1,
+    "red": 282.2,
+    "green": 363.2,
+    "end": 372.2,
+    "green_s": 9.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 9.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 2,
+    "red": 375.2,
+    "green": 454.2,
+    "end": 462.2,
+    "green_s": 8.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 16.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 465.2,
+    "green": 553.2,
+    "end": 560.2,
+    "green_s": 7.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 4.7,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 563.2,
+    "green": 653.2,
+    "end": 660.2,
+    "green_s": 7.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 7.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 5,
+    "red": 663.2,
+    "green": 753.2,
+    "end": 763.2,
+    "green_s": 10.0,
+    "served": 3,
+    "left": 0,
+    "spare_s": 4.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 766.2,
+    "green": 860.2,
+    "end": 869.2,
+    "green_s": 9.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 3.8,
+    "kind": "tight"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L2|SB|T",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 367,
+  "K": 10,
+  "F": 1,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 8.8,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 19.2,
+    "green": 64.2,
+    "end": 115.2,
+    "green_s": 51.0,
+    "served": 43,
+    "left": 0,
+    "spare_s": 21.7,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 119.2,
+    "green": 146.2,
+    "end": 215.2,
+    "green_s": 69.0,
+    "served": 21,
+    "left": 0,
+    "spare_s": 69.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 219.2,
+    "green": 283.2,
+    "end": 315.2,
+    "green_s": 32.0,
+    "served": 33,
+    "left": 2,
+    "spare_s": -0.2,
+    "kind": "fail"
+   },
+   {
+    "cycle": 3,
+    "red": 319.2,
+    "green": 376.2,
+    "end": 415.2,
+    "green_s": 39.0,
+    "served": 47,
+    "left": 0,
+    "spare_s": 4.9,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 419.2,
+    "green": 466.2,
+    "end": 515.2,
+    "green_s": 49.0,
+    "served": 44,
+    "left": 0,
+    "spare_s": 42.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 519.2,
+    "green": 564.2,
+    "end": 615.2,
+    "green_s": 51.0,
+    "served": 32,
+    "left": 0,
+    "spare_s": 31.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 619.2,
+    "green": 664.2,
+    "end": 715.2,
+    "green_s": 51.0,
+    "served": 32,
+    "left": 0,
+    "spare_s": 45.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 719.2,
+    "green": 767.2,
+    "end": 815.2,
+    "green_s": 48.0,
+    "served": 43,
+    "left": 0,
+    "spare_s": 37.5,
+    "kind": "slack"
+   },
+   {
+    "cycle": 8,
+    "red": 819.2,
+    "green": 873.2,
+    "end": 915.2,
+    "green_s": 42.0,
+    "served": 38,
+    "left": 0,
+    "spare_s": 13.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 9,
+    "red": 919.2,
+    "green": 953.2,
+    "end": 1015.2,
+    "green_s": 62.0,
+    "served": 34,
+    "left": 0,
+    "spare_s": 54.8,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L2|SB|L",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "SB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 133,
+  "K": 9,
+  "F": 2,
+  "S": 0,
+  "truth": "unsure",
+  "mean_wait": 45.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 84.2,
+    "green": 133.2,
+    "end": 157.2,
+    "green_s": 24.0,
+    "served": 11,
+    "left": 0,
+    "spare_s": 6.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 1,
+    "red": 160.2,
+    "green": 259.2,
+    "end": 280.2,
+    "green_s": 21.0,
+    "served": 22,
+    "left": 6,
+    "spare_s": -3.2,
+    "kind": "fail"
+   },
+   {
+    "cycle": 2,
+    "red": 283.2,
+    "green": 363.2,
+    "end": 381.2,
+    "green_s": 18.0,
+    "served": 19,
+    "left": 4,
+    "spare_s": -3.6,
+    "kind": "fail"
+   },
+   {
+    "cycle": 3,
+    "red": 384.2,
+    "green": 455.2,
+    "end": 477.2,
+    "green_s": 22.0,
+    "served": 11,
+    "left": 0,
+    "spare_s": 4.9,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 480.2,
+    "green": 553.2,
+    "end": 576.2,
+    "green_s": 23.0,
+    "served": 14,
+    "left": 0,
+    "spare_s": 3.8,
+    "kind": "tight"
+   },
+   {
+    "cycle": 5,
+    "red": 579.2,
+    "green": 652.2,
+    "end": 680.2,
+    "green_s": 28.0,
+    "served": 15,
+    "left": 0,
+    "spare_s": 13.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 683.2,
+    "green": 754.2,
+    "end": 779.2,
+    "green_s": 25.0,
+    "served": 14,
+    "left": 0,
+    "spare_s": 6.3,
+    "kind": "tight"
+   },
+   {
+    "cycle": 7,
+    "red": 782.2,
+    "green": 859.2,
+    "end": 880.2,
+    "green_s": 21.0,
+    "served": 19,
+    "left": 0,
+    "spare_s": 5.4,
+    "kind": "tight"
+   },
+   {
+    "cycle": 8,
+    "red": 883.2,
+    "green": 954.2,
+    "end": 979.2,
+    "green_s": 25.0,
+    "served": 8,
+    "left": 0,
+    "spare_s": 10.0,
+    "kind": "tight"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L2|EB|T",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L2|EB|L",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L2|WB|T",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L2|WB|L",
+  "period": "L-0828",
+  "junction": "L2",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L3|NB|T",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 281,
+  "K": 7,
+  "F": 0,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 1.5,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 20.2,
+    "green": 31.8,
+    "end": 116.8,
+    "green_s": 85.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 77.5,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 120.2,
+    "green": 132.8,
+    "end": 316.8,
+    "green_s": 184.0,
+    "served": 58,
+    "left": 0,
+    "spare_s": 17.3,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 320.2,
+    "green": 347.8,
+    "end": 416.8,
+    "green_s": 69.0,
+    "served": 29,
+    "left": 0,
+    "spare_s": 60.3,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 420.2,
+    "green": 452.8,
+    "end": 616.8,
+    "green_s": 164.0,
+    "served": 60,
+    "left": 0,
+    "spare_s": 134.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 620.2,
+    "green": 654.8,
+    "end": 716.8,
+    "green_s": 62.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 44.3,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 720.2,
+    "green": 749.8,
+    "end": 816.8,
+    "green_s": 67.0,
+    "served": 38,
+    "left": 0,
+    "spare_s": 59.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 820.2,
+    "green": 841.8,
+    "end": 916.8,
+    "green_s": 75.0,
+    "served": 28,
+    "left": 0,
+    "spare_s": 72.1,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L3|NB|L",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "NB",
+  "move": "L",
+  "status": "too_quiet",
+  "n_cars": 7
+ },
+ {
+  "id": "L-0828|L3|SB|T",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 501,
+  "K": 7,
+  "F": 0,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 0.9,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 20.2,
+    "green": 31.8,
+    "end": 116.8,
+    "green_s": 85.0,
+    "served": 58,
+    "left": 0,
+    "spare_s": 19.2,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 120.2,
+    "green": 132.8,
+    "end": 316.8,
+    "green_s": 184.0,
+    "served": 115,
+    "left": 0,
+    "spare_s": 17.7,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 320.2,
+    "green": 347.8,
+    "end": 416.8,
+    "green_s": 69.0,
+    "served": 50,
+    "left": 0,
+    "spare_s": 46.5,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 420.2,
+    "green": 452.8,
+    "end": 616.8,
+    "green_s": 164.0,
+    "served": 111,
+    "left": 0,
+    "spare_s": 164.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 620.2,
+    "green": 654.8,
+    "end": 716.8,
+    "green_s": 62.0,
+    "served": 51,
+    "left": 0,
+    "spare_s": 21.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 720.2,
+    "green": 749.8,
+    "end": 816.8,
+    "green_s": 67.0,
+    "served": 58,
+    "left": 0,
+    "spare_s": 63.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 820.2,
+    "green": 841.8,
+    "end": 916.8,
+    "green_s": 75.0,
+    "served": 58,
+    "left": 0,
+    "spare_s": 65.8,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L3|SB|L",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "SB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 11,
+  "K": 7,
+  "F": 0,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 0.0,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 20.2,
+    "green": 31.8,
+    "end": 116.8,
+    "green_s": 85.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 85.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 120.2,
+    "green": 132.8,
+    "end": 316.8,
+    "green_s": 184.0,
+    "served": 4,
+    "left": 0,
+    "spare_s": 184.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 320.2,
+    "green": 347.8,
+    "end": 416.8,
+    "green_s": 69.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 69.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 420.2,
+    "green": 452.8,
+    "end": 616.8,
+    "green_s": 164.0,
+    "served": 3,
+    "left": 0,
+    "spare_s": 164.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 620.2,
+    "green": 654.8,
+    "end": 716.8,
+    "green_s": 62.0,
+    "served": 0,
+    "left": 0,
+    "spare_s": 62.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 720.2,
+    "green": 749.8,
+    "end": 816.8,
+    "green_s": 67.0,
+    "served": 0,
+    "left": 0,
+    "spare_s": 67.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 820.2,
+    "green": 841.8,
+    "end": 916.8,
+    "green_s": 75.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 75.0,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L3|EB|T",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L3|EB|L",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L3|WB|T",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L3|WB|L",
+  "period": "L-0828",
+  "junction": "L3",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|NB|T",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 280,
+  "K": 10,
+  "F": 0,
+  "S": 9,
+  "truth": "spare",
+  "mean_wait": 2.9,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 22.5,
+    "green": 33.0,
+    "end": 119.0,
+    "green_s": 86.0,
+    "served": 22,
+    "left": 0,
+    "spare_s": 86.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 122.5,
+    "green": 164.0,
+    "end": 219.0,
+    "green_s": 55.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 44.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 222.5,
+    "green": 244.0,
+    "end": 319.0,
+    "green_s": 75.0,
+    "served": 18,
+    "left": 0,
+    "spare_s": 72.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 322.5,
+    "green": 333.0,
+    "end": 419.0,
+    "green_s": 86.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 76.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 422.5,
+    "green": 450.0,
+    "end": 519.0,
+    "green_s": 69.0,
+    "served": 25,
+    "left": 0,
+    "spare_s": 65.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 522.5,
+    "green": 565.0,
+    "end": 619.0,
+    "green_s": 54.0,
+    "served": 28,
+    "left": 0,
+    "spare_s": -5.5,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 622.5,
+    "green": 647.0,
+    "end": 719.0,
+    "green_s": 72.0,
+    "served": 30,
+    "left": 0,
+    "spare_s": 64.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 722.5,
+    "green": 765.0,
+    "end": 819.0,
+    "green_s": 54.0,
+    "served": 36,
+    "left": 0,
+    "spare_s": 41.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 8,
+    "red": 822.5,
+    "green": 836.0,
+    "end": 919.0,
+    "green_s": 83.0,
+    "served": 29,
+    "left": 0,
+    "spare_s": 77.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 9,
+    "red": 922.5,
+    "green": 974.0,
+    "end": 1019.0,
+    "green_s": 45.0,
+    "served": 30,
+    "left": 0,
+    "spare_s": 29.8,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0828|L4|NB|L",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "NB",
+  "move": "L",
+  "status": "too_quiet",
+  "n_cars": 4
+ },
+ {
+  "id": "L-0828|L4|SB|T",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "SB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|SB|L",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "SB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|EB|T",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|EB|L",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|WB|T",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0828|L4|WB|L",
+  "period": "L-0828",
+  "junction": "L4",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|NB|T",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "NB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|NB|L",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "NB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|SB|T",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 381,
+  "K": 9,
+  "F": 0,
+  "S": 8,
+  "truth": "spare",
+  "mean_wait": 7.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 1015.4,
+    "green": 1040.5,
+    "end": 1111.5,
+    "green_s": 71.0,
+    "served": 48,
+    "left": 0,
+    "spare_s": 56.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1115.4,
+    "green": 1149.5,
+    "end": 1211.5,
+    "green_s": 62.0,
+    "served": 40,
+    "left": 0,
+    "spare_s": 43.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1215.4,
+    "green": 1246.5,
+    "end": 1311.5,
+    "green_s": 65.0,
+    "served": 34,
+    "left": 0,
+    "spare_s": 54.9,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1315.4,
+    "green": 1349.5,
+    "end": 1411.5,
+    "green_s": 62.0,
+    "served": 46,
+    "left": 0,
+    "spare_s": 50.9,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 1415.4,
+    "green": 1450.5,
+    "end": 1511.5,
+    "green_s": 61.0,
+    "served": 48,
+    "left": 0,
+    "spare_s": 38.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1515.4,
+    "green": 1550.5,
+    "end": 1611.5,
+    "green_s": 61.0,
+    "served": 49,
+    "left": 0,
+    "spare_s": 0.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 1615.4,
+    "green": 1650.5,
+    "end": 1711.5,
+    "green_s": 61.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 48.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 1715.4,
+    "green": 1750.5,
+    "end": 1811.5,
+    "green_s": 61.0,
+    "served": 43,
+    "left": 0,
+    "spare_s": 47.2,
+    "kind": "slack"
+   },
+   {
+    "cycle": 8,
+    "red": 1815.4,
+    "green": 1850.5,
+    "end": 1911.5,
+    "green_s": 61.0,
+    "served": 36,
+    "left": 0,
+    "spare_s": 39.4,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L1|SB|L",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "SB",
+  "move": "L",
+  "status": "no_signal"
+ },
+ {
+  "id": "L-0845|L1|EB|T",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|EB|L",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|WB|T",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L1|WB|L",
+  "period": "L-0845",
+  "junction": "L1",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L2|NB|T",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 324,
+  "K": 9,
+  "F": 1,
+  "S": 0,
+  "truth": "unsure",
+  "mean_wait": 37.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 1019.2,
+    "green": 1084.2,
+    "end": 1115.2,
+    "green_s": 31.0,
+    "served": 32,
+    "left": 0,
+    "spare_s": 8.7,
+    "kind": "tight"
+   },
+   {
+    "cycle": 1,
+    "red": 1119.2,
+    "green": 1184.2,
+    "end": 1215.2,
+    "green_s": 31.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 1.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 2,
+    "red": 1219.2,
+    "green": 1285.2,
+    "end": 1315.2,
+    "green_s": 30.0,
+    "served": 36,
+    "left": 0,
+    "spare_s": -0.4,
+    "kind": "tight"
+   },
+   {
+    "cycle": 3,
+    "red": 1319.2,
+    "green": 1385.2,
+    "end": 1415.2,
+    "green_s": 30.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 2.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 1419.2,
+    "green": 1485.2,
+    "end": 1515.2,
+    "green_s": 30.0,
+    "served": 32,
+    "left": 0,
+    "spare_s": 3.4,
+    "kind": "tight"
+   },
+   {
+    "cycle": 5,
+    "red": 1519.2,
+    "green": 1585.2,
+    "end": 1615.2,
+    "green_s": 30.0,
+    "served": 39,
+    "left": 0,
+    "spare_s": 5.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 1619.2,
+    "green": 1685.2,
+    "end": 1715.2,
+    "green_s": 30.0,
+    "served": 34,
+    "left": 0,
+    "spare_s": 4.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 7,
+    "red": 1719.2,
+    "green": 1785.2,
+    "end": 1815.2,
+    "green_s": 30.0,
+    "served": 41,
+    "left": 0,
+    "spare_s": 5.3,
+    "kind": "tight"
+   },
+   {
+    "cycle": 8,
+    "red": 1819.2,
+    "green": 1885.2,
+    "end": 1915.2,
+    "green_s": 30.0,
+    "served": 34,
+    "left": 2,
+    "spare_s": -4.2,
+    "kind": "fail"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L2|NB|L",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "NB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 10,
+  "K": 6,
+  "F": 0,
+  "S": 2,
+  "truth": "unsure",
+  "mean_wait": 12.1,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 872.2,
+    "green": 1055.2,
+    "end": 1062.2,
+    "green_s": 7.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 21.5,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1065.2,
+    "green": 1263.2,
+    "end": 1272.2,
+    "green_s": 9.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 3.6,
+    "kind": "tight"
+   },
+   {
+    "cycle": 2,
+    "red": 1275.2,
+    "green": 1359.2,
+    "end": 1366.2,
+    "green_s": 7.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 7.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 3,
+    "red": 1369.2,
+    "green": 1660.2,
+    "end": 1672.2,
+    "green_s": 12.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 4.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 1675.2,
+    "green": 1755.2,
+    "end": 1762.2,
+    "green_s": 7.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 7.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 5,
+    "red": 1765.2,
+    "green": 1853.2,
+    "end": 1860.2,
+    "green_s": 7.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 73.6,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L2|SB|T",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 359,
+  "K": 9,
+  "F": 0,
+  "S": 8,
+  "truth": "spare",
+  "mean_wait": 9.6,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 1019.2,
+    "green": 1066.2,
+    "end": 1115.2,
+    "green_s": 49.0,
+    "served": 46,
+    "left": 0,
+    "spare_s": 4.4,
+    "kind": "tight"
+   },
+   {
+    "cycle": 1,
+    "red": 1119.2,
+    "green": 1160.2,
+    "end": 1215.2,
+    "green_s": 55.0,
+    "served": 37,
+    "left": 0,
+    "spare_s": 46.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1219.2,
+    "green": 1276.2,
+    "end": 1315.2,
+    "green_s": 39.0,
+    "served": 33,
+    "left": 0,
+    "spare_s": 28.2,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1319.2,
+    "green": 1370.2,
+    "end": 1415.2,
+    "green_s": 45.0,
+    "served": 53,
+    "left": 0,
+    "spare_s": 22.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 1419.2,
+    "green": 1462.2,
+    "end": 1515.2,
+    "green_s": 53.0,
+    "served": 43,
+    "left": 0,
+    "spare_s": 38.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1519.2,
+    "green": 1564.2,
+    "end": 1615.2,
+    "green_s": 51.0,
+    "served": 42,
+    "left": 0,
+    "spare_s": 31.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 1619.2,
+    "green": 1676.2,
+    "end": 1715.2,
+    "green_s": 39.0,
+    "served": 42,
+    "left": 0,
+    "spare_s": 24.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 1719.2,
+    "green": 1766.2,
+    "end": 1815.2,
+    "green_s": 49.0,
+    "served": 35,
+    "left": 0,
+    "spare_s": 38.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 8,
+    "red": 1819.2,
+    "green": 1864.2,
+    "end": 1915.2,
+    "green_s": 51.0,
+    "served": 28,
+    "left": 0,
+    "spare_s": 46.7,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L2|SB|L",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "SB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 185,
+  "K": 9,
+  "F": 4,
+  "S": 0,
+  "truth": "short",
+  "mean_wait": 53.2,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 982.2,
+    "green": 1055.2,
+    "end": 1080.2,
+    "green_s": 25.0,
+    "served": 17,
+    "left": 0,
+    "spare_s": 5.4,
+    "kind": "tight"
+   },
+   {
+    "cycle": 1,
+    "red": 1083.2,
+    "green": 1159.2,
+    "end": 1180.2,
+    "green_s": 21.0,
+    "served": 19,
+    "left": 0,
+    "spare_s": -0.9,
+    "kind": "tight"
+   },
+   {
+    "cycle": 2,
+    "red": 1183.2,
+    "green": 1263.2,
+    "end": 1281.2,
+    "green_s": 18.0,
+    "served": 18,
+    "left": 3,
+    "spare_s": -3.3,
+    "kind": "fail"
+   },
+   {
+    "cycle": 3,
+    "red": 1284.2,
+    "green": 1359.2,
+    "end": 1381.2,
+    "green_s": 22.0,
+    "served": 22,
+    "left": 0,
+    "spare_s": -3.5,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 1384.2,
+    "green": 1462.2,
+    "end": 1481.2,
+    "green_s": 19.0,
+    "served": 17,
+    "left": 2,
+    "spare_s": -4.0,
+    "kind": "fail"
+   },
+   {
+    "cycle": 5,
+    "red": 1484.2,
+    "green": 1564.2,
+    "end": 1581.2,
+    "green_s": 17.0,
+    "served": 21,
+    "left": 5,
+    "spare_s": -4.1,
+    "kind": "fail"
+   },
+   {
+    "cycle": 6,
+    "red": 1584.2,
+    "green": 1660.2,
+    "end": 1681.2,
+    "green_s": 21.0,
+    "served": 25,
+    "left": 6,
+    "spare_s": -3.8,
+    "kind": "fail"
+   },
+   {
+    "cycle": 7,
+    "red": 1684.2,
+    "green": 1755.2,
+    "end": 1781.2,
+    "green_s": 26.0,
+    "served": 26,
+    "left": 0,
+    "spare_s": -5.0,
+    "kind": "tight"
+   },
+   {
+    "cycle": 8,
+    "red": 1784.2,
+    "green": 1853.2,
+    "end": 1881.2,
+    "green_s": 28.0,
+    "served": 20,
+    "left": 0,
+    "spare_s": -1.0,
+    "kind": "tight"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L2|EB|T",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L2|EB|L",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L2|WB|T",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L2|WB|L",
+  "period": "L-0845",
+  "junction": "L2",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L3|NB|T",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 383,
+  "K": 7,
+  "F": 1,
+  "S": 6,
+  "truth": "spare",
+  "mean_wait": 3.0,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 920.2,
+    "green": 947.8,
+    "end": 1116.8,
+    "green_s": 169.0,
+    "served": 66,
+    "left": 0,
+    "spare_s": 162.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1120.2,
+    "green": 1130.8,
+    "end": 1316.8,
+    "green_s": 186.0,
+    "served": 71,
+    "left": 0,
+    "spare_s": 79.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1320.2,
+    "green": 1351.8,
+    "end": 1416.8,
+    "green_s": 65.0,
+    "served": 49,
+    "left": 0,
+    "spare_s": 46.2,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1420.2,
+    "green": 1432.8,
+    "end": 1516.8,
+    "green_s": 84.0,
+    "served": 33,
+    "left": 0,
+    "spare_s": 72.3,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 1520.2,
+    "green": 1530.8,
+    "end": 1616.8,
+    "green_s": 86.0,
+    "served": 47,
+    "left": 0,
+    "spare_s": 74.4,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1620.2,
+    "green": 1643.8,
+    "end": 1716.8,
+    "green_s": 73.0,
+    "served": 45,
+    "left": 0,
+    "spare_s": 57.7,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 1720.2,
+    "green": 1745.8,
+    "end": 1916.8,
+    "green_s": 171.0,
+    "served": 69,
+    "left": 3,
+    "spare_s": 155.6,
+    "kind": "fail"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L3|NB|L",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "NB",
+  "move": "L",
+  "status": "too_quiet",
+  "n_cars": 3
+ },
+ {
+  "id": "L-0845|L3|SB|T",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "SB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 636,
+  "K": 7,
+  "F": 0,
+  "S": 6,
+  "truth": "spare",
+  "mean_wait": 0.7,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 920.2,
+    "green": 947.8,
+    "end": 1116.8,
+    "green_s": 169.0,
+    "served": 119,
+    "left": 0,
+    "spare_s": 38.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1120.2,
+    "green": 1130.8,
+    "end": 1316.8,
+    "green_s": 186.0,
+    "served": 137,
+    "left": 0,
+    "spare_s": 177.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1320.2,
+    "green": 1351.8,
+    "end": 1416.8,
+    "green_s": 65.0,
+    "served": 65,
+    "left": 0,
+    "spare_s": 53.1,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1420.2,
+    "green": 1432.8,
+    "end": 1516.8,
+    "green_s": 84.0,
+    "served": 63,
+    "left": 0,
+    "spare_s": 75.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 1520.2,
+    "green": 1530.8,
+    "end": 1616.8,
+    "green_s": 86.0,
+    "served": 76,
+    "left": 0,
+    "spare_s": 69.8,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1620.2,
+    "green": 1643.8,
+    "end": 1716.8,
+    "green_s": 73.0,
+    "served": 68,
+    "left": 0,
+    "spare_s": 9.5,
+    "kind": "tight"
+   },
+   {
+    "cycle": 6,
+    "red": 1720.2,
+    "green": 1745.8,
+    "end": 1916.8,
+    "green_s": 171.0,
+    "served": 108,
+    "left": 0,
+    "spare_s": 171.0,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L3|SB|L",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "SB",
+  "move": "L",
+  "status": "ok",
+  "n_cars": 15,
+  "K": 7,
+  "F": 0,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 0.9,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 920.2,
+    "green": 947.8,
+    "end": 1116.8,
+    "green_s": 169.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 169.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1120.2,
+    "green": 1130.8,
+    "end": 1316.8,
+    "green_s": 186.0,
+    "served": 2,
+    "left": 0,
+    "spare_s": 186.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1320.2,
+    "green": 1351.8,
+    "end": 1416.8,
+    "green_s": 65.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 65.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1420.2,
+    "green": 1432.8,
+    "end": 1516.8,
+    "green_s": 84.0,
+    "served": 5,
+    "left": 0,
+    "spare_s": 79.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 4,
+    "red": 1520.2,
+    "green": 1530.8,
+    "end": 1616.8,
+    "green_s": 86.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 86.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1620.2,
+    "green": 1643.8,
+    "end": 1716.8,
+    "green_s": 73.0,
+    "served": 1,
+    "left": 0,
+    "spare_s": 73.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 1720.2,
+    "green": 1745.8,
+    "end": 1916.8,
+    "green_s": 171.0,
+    "served": 4,
+    "left": 0,
+    "spare_s": 171.0,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L3|EB|T",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L3|EB|L",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L3|WB|T",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L3|WB|L",
+  "period": "L-0845",
+  "junction": "L3",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|NB|T",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "NB",
+  "move": "T",
+  "status": "ok",
+  "n_cars": 321,
+  "K": 9,
+  "F": 0,
+  "S": 7,
+  "truth": "spare",
+  "mean_wait": 8.2,
+  "cycles": [
+   {
+    "cycle": 0,
+    "red": 1022.5,
+    "green": 1044.0,
+    "end": 1119.0,
+    "green_s": 75.0,
+    "served": 29,
+    "left": 0,
+    "spare_s": 62.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 1,
+    "red": 1122.5,
+    "green": 1150.0,
+    "end": 1219.0,
+    "green_s": 69.0,
+    "served": 25,
+    "left": 0,
+    "spare_s": 60.6,
+    "kind": "slack"
+   },
+   {
+    "cycle": 2,
+    "red": 1222.5,
+    "green": 1265.0,
+    "end": 1319.0,
+    "green_s": 54.0,
+    "served": 42,
+    "left": 0,
+    "spare_s": 37.0,
+    "kind": "slack"
+   },
+   {
+    "cycle": 3,
+    "red": 1322.5,
+    "green": 1364.0,
+    "end": 1419.0,
+    "green_s": 55.0,
+    "served": 44,
+    "left": 0,
+    "spare_s": 11.7,
+    "kind": "tight"
+   },
+   {
+    "cycle": 4,
+    "red": 1422.5,
+    "green": 1476.0,
+    "end": 1519.0,
+    "green_s": 43.0,
+    "served": 34,
+    "left": 0,
+    "spare_s": 28.3,
+    "kind": "slack"
+   },
+   {
+    "cycle": 5,
+    "red": 1522.5,
+    "green": 1548.0,
+    "end": 1619.0,
+    "green_s": 71.0,
+    "served": 45,
+    "left": 0,
+    "spare_s": 55.5,
+    "kind": "slack"
+   },
+   {
+    "cycle": 6,
+    "red": 1622.5,
+    "green": 1662.0,
+    "end": 1719.0,
+    "green_s": 57.0,
+    "served": 43,
+    "left": 0,
+    "spare_s": 33.7,
+    "kind": "slack"
+   },
+   {
+    "cycle": 7,
+    "red": 1722.5,
+    "green": 1770.0,
+    "end": 1819.0,
+    "green_s": 49.0,
+    "served": 28,
+    "left": 0,
+    "spare_s": -4.1,
+    "kind": "tight"
+   },
+   {
+    "cycle": 8,
+    "red": 1822.5,
+    "green": 1850.0,
+    "end": 1919.0,
+    "green_s": 69.0,
+    "served": 31,
+    "left": 0,
+    "spare_s": 51.8,
+    "kind": "slack"
+   }
+  ]
+ },
+ {
+  "id": "L-0845|L4|NB|L",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "NB",
+  "move": "L",
+  "status": "too_quiet",
+  "n_cars": 2
+ },
+ {
+  "id": "L-0845|L4|SB|T",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "SB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|SB|L",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "SB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|EB|T",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "EB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|EB|L",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "EB",
+  "move": "L",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|WB|T",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "WB",
+  "move": "T",
+  "status": "blind"
+ },
+ {
+  "id": "L-0845|L4|WB|L",
+  "period": "L-0845",
+  "junction": "L4",
+  "direction": "WB",
+  "move": "L",
+  "status": "blind"
+ }
+]
