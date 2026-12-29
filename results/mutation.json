@@ -1,11 +1,25 @@
 {
- "n": 29,
- "caught": 29,
- "tests": 91,
+ "commit": "1e96578bf1f76e3e614135472114fd8e6c617e0f",
+ "n": 63,
+ "caught": 63,
+ "tests": 117,
  "first_run_missed": [
   "不查写反的结论",
   "模型可以自己编路口",
   "对照办法的对错算反"
+ ],
+ "exam_n": 30,
+ "exam_first_missed": [
+  "左转和右转的编号写反",
+  "中午的车配上了下午的灯",
+  "第 14 街的编号写成了没有灯的第 13 街",
+  "绕回来的车也当成当时过线",
+  "黄灯秒数抄错",
+  "亚特兰大两个时段的变灯记录对调",
+  "体检单默认用了全部车辆",
+  "一辆车往前蹭也当成绿灯亮了",
+  "网页里的钟点写错",
+  "洛杉矶的钟差一小时"
  ],
  "rows": [
   {
@@ -13,34 +27,34 @@
    "what": "最后几秒才停下的车也算没放完",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_stopping_in_last_ten_seconds_is_not_a_failure"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 3 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/cycles.py",
    "what": "黄灯过线也算没过去",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_two_seconds_of_grace_after_yellow"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 4 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/cycles.py",
    "what": "减速通过的车也当成有富余",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_free_car_needs_fifteen_seconds_left_and_no_slowing"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 5 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/cycles.py",
    "what": "红灯不完整的周期也算",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_cycle_needs_whole_red_inside_recording"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
    "pytest": "1 failed"
   },
@@ -49,9 +63,9 @@
    "what": "两个时段的周期重叠",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_period_edges_do_not_overlap"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 1 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/cycles.py",
@@ -60,7 +74,7 @@
    "first_red": [
     "tests/test_cycles.py::test_need_and_verdict_edges"
    ],
-   "pytest": "1 failed, 7 passed"
+   "pytest": "1 failed, 23 passed"
   },
   {
    "file": "checkup/cycles.py",
@@ -69,25 +83,25 @@
    "first_red": [
     "tests/test_cycles.py::test_need_and_verdict_edges"
    ],
-   "pytest": "1 failed, 7 passed"
+   "pytest": "1 failed, 23 passed"
   },
   {
    "file": "checkup/cycles.py",
    "what": "看不到排队的方向也判断",
    "caught": true,
    "first_red": [
-    "tests/test_cycles.py::test_blind_direction_is_never_judged"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 8 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/decide.py",
    "what": "去掉「其实有两轮没放完」这一问",
    "caught": true,
    "first_red": [
-    "tests/test_decide.py::test_lucky_miss_by_hand"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 10 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/decide.py",
@@ -96,43 +110,43 @@
    "first_red": [
     "tests/test_decide.py::test_short_needs_three_different_cycles"
    ],
-   "pytest": "1 failed, 11 passed"
+   "pytest": "1 failed, 27 passed"
   },
   {
    "file": "checkup/decide.py",
    "what": "亲眼看到没放完还说有空",
    "caught": true,
    "first_red": [
-    "tests/test_decide.py::test_spare_needs_eight_of_nine"
+    "tests/test_after_exam.py::test_report_matches_draws"
    ],
-   "pytest": "1 failed, 12 passed"
+   "pytest": "1 failed, 2 passed"
   },
   {
    "file": "checkup/decide.py",
    "what": "后面还有排队车也算有富余",
    "caught": true,
    "first_red": [
-    "tests/test_decide.py::test_cycle_table_priority"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 17 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/decide.py",
    "what": "车太少时不说车太少",
    "caught": true,
    "first_red": [
-    "tests/test_decide.py::test_short_needs_three_different_cycles"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 11 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/config.py",
    "what": "界线放松到 0.20",
    "caught": true,
    "first_red": [
-    "tests/test_decide.py::test_short_needs_three_different_cycles"
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
    ],
-   "pytest": "1 failed, 11 passed"
+   "pytest": "1 failed"
   },
   {
    "file": "checkup/signals.py",
@@ -141,7 +155,7 @@
    "first_red": [
     "tests/test_signals.py::test_left_turn_ends_before_through_starts"
    ],
-   "pytest": "1 failed, 65 passed"
+   "pytest": "1 failed, 91 passed"
   },
   {
    "file": "checkup/signals.py",
@@ -150,7 +164,7 @@
    "first_red": [
     "tests/test_exam_rehearsal.py::test_known_answers"
    ],
-   "pytest": "1 failed, 21 passed"
+   "pytest": "1 failed, 37 passed"
   },
   {
    "file": "checkup/signals.py",
@@ -159,7 +173,7 @@
    "first_red": [
     "tests/test_signals.py::test_green_without_red_between_is_one_cycle"
    ],
-   "pytest": "1 failed, 67 passed"
+   "pytest": "1 failed, 93 passed"
   },
   {
    "file": "checkup/load.py",
@@ -168,16 +182,16 @@
    "first_red": [
     "tests/test_exam_rehearsal.py::test_known_answers"
    ],
-   "pytest": "1 failed, 21 passed"
+   "pytest": "1 failed, 37 passed"
   },
   {
    "file": "checkup/sample.py",
    "what": "抽车比例翻倍",
    "caught": true,
    "first_red": [
-    "tests/test_results.py::test_first_draws_are_reproduced"
+    "tests/test_after_exam.py::test_exam_draws_are_reproduced"
    ],
-   "pytest": "1 failed, 31 passed"
+   "pytest": "1 failed, 1 passed"
   },
   {
    "file": "checkup/words.py",
@@ -186,7 +200,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 76 passed"
+   "pytest": "1 failed, 102 passed"
   },
   {
    "file": "checkup/words.py",
@@ -195,7 +209,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 76 passed"
+   "pytest": "1 failed, 102 passed"
   },
   {
    "file": "checkup/words.py",
@@ -204,7 +218,7 @@
    "first_red": [
     "tests/test_words.py::test_specific_lies_are_blocked[<lambda>3]"
    ],
-   "pytest": "1 failed, 80 passed"
+   "pytest": "1 failed, 106 passed"
   },
   {
    "file": "checkup/route.py",
@@ -213,7 +227,7 @@
    "first_red": [
     "tests/test_route.py::test_model_cannot_invent_just_one_of_them"
    ],
-   "pytest": "1 failed, 56 passed"
+   "pytest": "1 failed, 82 passed"
   },
   {
    "file": "checkup/route.py",
@@ -222,7 +236,7 @@
    "first_red": [
     "tests/test_route.py::test_rules[\\u7eff\\u706f\\u591f\\u4e0d\\u591f\\u554a-want5]"
    ],
-   "pytest": "1 failed, 43 passed"
+   "pytest": "1 failed, 69 passed"
   },
   {
    "file": "checkup/tools.py",
@@ -231,7 +245,7 @@
    "first_red": [
     "tests/test_tools.py::test_tools_sort_and_refuse"
    ],
-   "pytest": "1 failed, 71 passed"
+   "pytest": "1 failed, 97 passed"
   },
   {
    "file": "checkup/greenstart.py",
@@ -240,16 +254,16 @@
    "first_red": [
     "tests/test_signals.py::test_green_start_from_cars"
    ],
-   "pytest": "1 failed, 70 passed"
+   "pytest": "1 failed, 96 passed"
   },
   {
    "file": "checkup/experiment.py",
    "what": "对照办法的对错算反",
    "caught": true,
    "first_red": [
-    "tests/test_results.py::test_summary_matches_draws"
+    "tests/test_after_exam.py::test_report_matches_draws"
    ],
-   "pytest": "1 failed, 32 passed"
+   "pytest": "1 failed, 2 passed"
   },
   {
    "file": "scripts/exam.py",
@@ -258,7 +272,7 @@
    "first_red": [
     "tests/test_exam_rehearsal.py::test_exam_refuses_changed_rules"
    ],
-   "pytest": "1 failed, 24 passed"
+   "pytest": "1 failed, 40 passed"
   },
   {
    "file": "scripts/exam.py",
@@ -267,7 +281,313 @@
    "first_red": [
     "tests/test_exam_rehearsal.py::test_verdict_follows_the_written_line"
    ],
-   "pytest": "1 failed, 25 passed"
+   "pytest": "1 failed, 41 passed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "南北方向的编号写反",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_known_answers"
+   ],
+   "pytest": "1 failed, 37 passed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "左转和右转的编号写反",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_street_direction_and_turn"
+   ],
+   "pytest": "1 failed, 45 passed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "中午的车配上了下午的灯",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_every_log_goes_to_its_own_junction_direction_and_period"
+   ],
+   "pytest": "1 failed, 49 passed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "第 14 街的编号写成了没有灯的第 13 街",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_street_direction_and_turn"
+   ],
+   "pytest": "1 failed, 45 passed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "第 12 街南北两段路写反",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_known_answers"
+   ],
+   "pytest": "1 failed, 37 passed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "两个时段编号相同的车并成一辆",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_known_answers"
+   ],
+   "pytest": "1 failed, 37 passed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "绕回来的车也当成当时过线",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_car_that_comes_back_later_did_not_cross_then"
+   ],
+   "pytest": "1 failed, 48 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "黄灯秒数抄错",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_yellow_and_all_red_match_the_timing_sheets"
+   ],
+   "pytest": "1 failed, 51 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "两个左转用了对方的绿灯",
+   "caught": true,
+   "first_red": [
+    "tests/test_signals.py::test_left_turn_ends_before_through_starts"
+   ],
+   "pytest": "1 failed, 91 passed"
+  },
+  {
+   "file": "checkup/signals.py",
+   "what": "亚特兰大两个时段的变灯记录对调",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_every_log_goes_to_its_own_junction_direction_and_period"
+   ],
+   "pytest": "1 failed, 49 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "后一时段把前一时段的周期也算进来",
+   "caught": true,
+   "first_red": [
+    "tests/test_cycles.py::test_period_edges_do_not_overlap"
+   ],
+   "pytest": "1 failed, 17 passed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "富余时间按最早的车算",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/cycles.py",
+   "what": "右转车也算进来",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "车很少的方向也参加考核",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "概率少算一项",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_report_matches_draws"
+   ],
+   "pytest": "1 failed, 2 passed"
+  },
+  {
+   "file": "checkup/decide.py",
+   "what": "满 15 辆数成了满 15 个周期",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_report_matches_draws"
+   ],
+   "pytest": "1 failed, 2 passed"
+  },
+  {
+   "file": "checkup/experiment.py",
+   "what": "说错的比例除以了全部次数",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_report_matches_draws"
+   ],
+   "pytest": "1 failed, 2 passed"
+  },
+  {
+   "file": "checkup/experiment.py",
+   "what": "95% 范围写成了 50% 范围",
+   "caught": true,
+   "first_red": [
+    "tests/test_experiment.py::test_range_moves_whole_directions"
+   ],
+   "pytest": "1 failed, 44 passed"
+  },
+  {
+   "file": "checkup/cards.py",
+   "what": "停车时间用了没看到的车",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/cards.py",
+   "what": "清单倒着排",
+   "caught": true,
+   "first_red": [
+    "tests/test_tools.py::test_tools_sort_and_refuse"
+   ],
+   "pytest": "1 failed, 97 passed"
+  },
+  {
+   "file": "checkup/tools.py",
+   "what": "体检单默认用了全部车辆",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_tools_assume_a_fifth_of_cars_unless_told"
+   ],
+   "pytest": "1 failed, 52 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "南进口认成往南",
+   "caught": true,
+   "first_red": [
+    "tests/test_route.py::test_rules[\\u5341\\u4e8c\\u8857\\u56db\\u70b9\\u4e00\\u523b\\u5357\\u8fdb\\u53e3\\u7eff\\u706f\\u591f\\u5417-want4]"
+   ],
+   "pytest": "1 failed, 68 passed"
+  },
+  {
+   "file": "checkup/words.py",
+   "what": "不查「能省多少时间」这类话",
+   "caught": true,
+   "first_red": [
+    "tests/test_words.py::test_specific_lies_are_blocked[<lambda>1]"
+   ],
+   "pytest": "1 failed, 104 passed"
+  },
+  {
+   "file": "checkup/words.py",
+   "what": "不查方向写错",
+   "caught": true,
+   "first_red": [
+    "tests/test_words.py::test_specific_lies_are_blocked[<lambda>4]"
+   ],
+   "pytest": "1 failed, 107 passed"
+  },
+  {
+   "file": "checkup/greenstart.py",
+   "what": "一辆车往前蹭也当成绿灯亮了",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_two_lone_cars_do_not_make_a_green"
+   ],
+   "pytest": "1 failed, 54 passed"
+  },
+  {
+   "file": "scripts/exam.py",
+   "what": "推荐反了",
+   "caught": true,
+   "first_red": [
+    "tests/test_exam_rehearsal.py::test_verdict_follows_the_written_line"
+   ],
+   "pytest": "1 failed, 41 passed"
+  },
+  {
+   "file": "scripts/build_page.py",
+   "what": "网页里的钟点写错",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_page_clock"
+   ],
+   "pytest": "1 failed, 53 passed"
+  },
+  {
+   "file": "scripts/exam.py",
+   "what": "反问和拒绝不算分也给对",
+   "caught": true,
+   "first_red": [
+    "tests/test_route.py::test_scoring"
+   ],
+   "pytest": "1 failed, 89 passed"
+  },
+  {
+   "file": "checkup/config.py",
+   "what": "有富余的界线放松",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_exam_labels_and_cards_are_reproduced"
+   ],
+   "pytest": "1 failed"
+  },
+  {
+   "file": "checkup/load.py",
+   "what": "洛杉矶的钟差一小时",
+   "caught": true,
+   "first_red": [
+    "tests/test_load.py::test_periods_are_the_right_hours"
+   ],
+   "pytest": "1 failed, 50 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "别的城市的 14 街也当成亚特兰大的",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_rules_added_after_the_exam[\\u829d\\u52a0\\u54e5"
+   ],
+   "pytest": "1 failed, 6 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "问两个路口时挑一个硬答",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_rules_added_after_the_exam[10"
+   ],
+   "pytest": "1 failed, 8 passed"
+  },
+  {
+   "file": "checkup/route.py",
+   "what": "模型没听出改灯和预测时，程序不拦",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_program_stops_what_the_model_missed"
+   ],
+   "pytest": "1 failed, 14 passed"
+  },
+  {
+   "file": "scripts/score_sealed.py",
+   "what": "答错了路口也给对一半",
+   "caught": true,
+   "first_red": [
+    "tests/test_after_exam.py::test_sealed_score_is_reproduced"
+   ],
+   "pytest": "1 failed, 4 passed"
   }
  ]
 }
