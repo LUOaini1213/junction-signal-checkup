@@ -48,6 +48,13 @@ def test_no_advice_to_add_green_without_evidence():
     assert words.check(words.template(c) + '可考虑加几秒。', c)
 
 
+def test_place_is_added_when_missing():
+    c = find('short')
+    t = '结论：绿灯不够。'
+    assert words.with_place(c, t).startswith('环球影城路路口南向左转，08:45 到 09:00。') and words.check(words.with_place(c, t), c) == []
+    assert words.with_place(c, words.template(c)) == words.template(c)
+
+
 def test_model_text_is_replaced_when_wrong():
     c = find('short')
     ok = words.template(c)

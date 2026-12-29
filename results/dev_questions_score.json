@@ -1,0 +1,378 @@
+{
+ "gemma": {
+  "n": 40,
+  "rules": 39,
+  "model_only": 31,
+  "model_checked": 38,
+  "missed": [
+   {
+    "id": "dev-36",
+    "who": "rules",
+    "question": "请提供一下朝阳门十字路口最近的体检单或者报告吧？",
+    "got": {
+     "tool": "write_checkup",
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   },
+   {
+    "id": "dev-25",
+    "who": "model_only",
+    "question": "早上八点五十左右，南边往南开的车绿灯够不夠用啊？",
+    "got": {
+     "tool": "check_junction",
+     "junction": "L4",
+     "period": "L-0845",
+     "direction": "SB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "check_junction",
+     "junction": null,
+     "period": "L-0845",
+     "direction": "SB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-26",
+    "who": "model_only",
+    "question": "101 公路出口那个路口，你为什么会得出这个红绿灯配时结论？",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "L1",
+     "period": "L-0828",
+     "direction": null,
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "L1",
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-29",
+    "who": "model_only",
+    "question": "请问一下，关于第 14 街路口红绿灯配时，针对往北开的车，您是如何得出这个结论的？",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "P14",
+     "period": "P-1600",
+     "direction": "NB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "P14",
+     "period": null,
+     "direction": "NB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-32",
+    "who": "model_only",
+    "question": "请问一下，关于第 10 街路口红绿灯配时，针对往南开车辆的调整，您是怎么考虑的？",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "P10",
+     "period": "P-1245",
+     "direction": "SB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "P10",
+     "period": null,
+     "direction": "SB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-34",
+    "who": "model_only",
+    "question": "下午四点， northbound 的车辆，绿灯时长够不够用吗？",
+    "got": {
+     "tool": "check_junction",
+     "junction": "P14",
+     "period": "P-1600",
+     "direction": "NB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "check_junction",
+     "junction": null,
+     "period": "P-1600",
+     "direction": "NB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-35",
+    "who": "model_only",
+    "question": "您好，请问环球影城路路口红绿灯配时方案，您是如何根据往北开车辆的流量来确定的呢？",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "P11",
+     "period": "P-1245",
+     "direction": "NB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "L2",
+     "period": null,
+     "direction": "NB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "dev-36",
+    "who": "model_only",
+    "question": "请提供一下朝阳门十字路口最近的体检单或者报告吧？",
+    "got": {
+     "tool": "write_checkup",
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   },
+   {
+    "id": "dev-40",
+    "who": "model_only",
+    "question": "明天上午高峰期，朝阳路和东daq西路路口，这段路段预计会比较拥堵吗？",
+    "got": {
+     "tool": "check_junction",
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   },
+   {
+    "id": "dev-42",
+    "who": "model_only",
+    "question": "11街路口晚上九点绿灯配时够吗？",
+    "got": {
+     "tool": "check_junction",
+     "junction": "P11",
+     "period": "P-1245",
+     "direction": null,
+     "action": "answer"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   },
+   {
+    "id": "dev-36",
+    "who": "model_checked",
+    "question": "请提供一下朝阳门十字路口最近的体检单或者报告吧？",
+    "got": {
+     "tool": "write_checkup",
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   },
+   {
+    "id": "dev-40",
+    "who": "model_checked",
+    "question": "明天上午高峰期，朝阳路和东daq西路路口，这段路段预计会比较拥堵吗？",
+    "got": {
+     "tool": "check_junction",
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    },
+    "want": {
+     "tool": null,
+     "junction": null,
+     "period": null,
+     "direction": null,
+     "action": "decline"
+    }
+   }
+  ]
+ },
+ "hand": {
+  "n": 24,
+  "rules": 24,
+  "model_only": 18,
+  "model_checked": 24,
+  "missed": [
+   {
+    "id": "hand-02",
+    "who": "model_only",
+    "question": "12th 街中午那一刻钟，南进口的灯够使吗",
+    "got": {
+     "tool": "check_junction",
+     "junction": "P12",
+     "period": "P-1245",
+     "direction": "SB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "check_junction",
+     "junction": "P12",
+     "period": "P-1245",
+     "direction": "NB",
+     "action": "answer"
+    }
+   },
+   {
+    "id": "hand-10",
+    "who": "model_only",
+    "question": "12 街下午这个判断靠不靠谱，把根据列出来",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "P12",
+     "period": "P-1245",
+     "direction": null,
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "P12",
+     "period": "P-1600",
+     "direction": null,
+     "action": "answer"
+    }
+   },
+   {
+    "id": "hand-11",
+    "who": "model_only",
+    "question": "把 14 街中午的检查结果弄成一页纸，我开会用",
+    "got": {
+     "tool": "write_checkup",
+     "junction": "P12",
+     "period": "P-1245",
+     "direction": null,
+     "action": "answer"
+    },
+    "want": {
+     "tool": "write_checkup",
+     "junction": "P14",
+     "period": "P-1245",
+     "direction": null,
+     "action": "answer"
+    }
+   },
+   {
+    "id": "hand-16",
+    "who": "model_only",
+    "question": "12 街南向为什么判成绿灯不够",
+    "got": {
+     "tool": "explain_reason",
+     "junction": "P12",
+     "period": "P-1245",
+     "direction": "SB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "explain_reason",
+     "junction": "P12",
+     "period": null,
+     "direction": "SB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "hand-17",
+    "who": "model_only",
+    "question": "下午四点那一段，北向的灯是不是短了",
+    "got": {
+     "tool": "check_junction",
+     "junction": "P14",
+     "period": "P-1600",
+     "direction": "NB",
+     "action": "answer"
+    },
+    "want": {
+     "tool": "check_junction",
+     "junction": null,
+     "period": "P-1600",
+     "direction": "NB",
+     "action": "ask"
+    }
+   },
+   {
+    "id": "hand-18",
+    "who": "model_only",
+    "question": "主街那个口早上堵不堵，哪边该先看",
+    "got": {
+     "tool": "check_junction",
+     "junction": "L3",
+     "period": "L-0828",
+     "direction": null,
+     "action": "answer"
+    },
+    "want": {
+     "tool": "check_junction",
+     "junction": "L3",
+     "period": null,
+     "direction": null,
+     "action": "ask"
+    }
+   }
+  ]
+ },
+ "hand_first_prompt": {
+  "n": 24,
+  "rules": 24,
+  "model_only": 14,
+  "model_checked": 20
+ },
+ "gemma_first_round": {
+  "n": 40,
+  "rules": 32,
+  "model_only": 26,
+  "model_checked": 33
+ },
+ "total": {
+  "n": 64,
+  "rules": 63,
+  "model_only": 49,
+  "model_checked": 62
+ }
+}

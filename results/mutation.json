@@ -1,7 +1,7 @@
 {
  "n": 29,
  "caught": 29,
- "tests": 90,
+ "tests": 91,
  "first_run_missed": [
   "不查写反的结论",
   "模型可以自己编路口",
@@ -141,7 +141,7 @@
    "first_red": [
     "tests/test_signals.py::test_left_turn_ends_before_through_starts"
    ],
-   "pytest": "1 failed, 64 passed"
+   "pytest": "1 failed, 65 passed"
   },
   {
    "file": "checkup/signals.py",
@@ -159,7 +159,7 @@
    "first_red": [
     "tests/test_signals.py::test_green_without_red_between_is_one_cycle"
    ],
-   "pytest": "1 failed, 66 passed"
+   "pytest": "1 failed, 67 passed"
   },
   {
    "file": "checkup/load.py",
@@ -186,7 +186,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 75 passed"
+   "pytest": "1 failed, 76 passed"
   },
   {
    "file": "checkup/words.py",
@@ -195,7 +195,7 @@
    "first_red": [
     "tests/test_words.py::test_twenty_wrong_numbers_are_all_blocked"
    ],
-   "pytest": "1 failed, 75 passed"
+   "pytest": "1 failed, 76 passed"
   },
   {
    "file": "checkup/words.py",
@@ -204,7 +204,7 @@
    "first_red": [
     "tests/test_words.py::test_specific_lies_are_blocked[<lambda>3]"
    ],
-   "pytest": "1 failed, 79 passed"
+   "pytest": "1 failed, 80 passed"
   },
   {
    "file": "checkup/route.py",
@@ -231,7 +231,7 @@
    "first_red": [
     "tests/test_tools.py::test_tools_sort_and_refuse"
    ],
-   "pytest": "1 failed, 70 passed"
+   "pytest": "1 failed, 71 passed"
   },
   {
    "file": "checkup/greenstart.py",
@@ -240,14 +240,14 @@
    "first_red": [
     "tests/test_signals.py::test_green_start_from_cars"
    ],
-   "pytest": "1 failed, 69 passed"
+   "pytest": "1 failed, 70 passed"
   },
   {
    "file": "checkup/experiment.py",
    "what": "对照办法的对错算反",
    "caught": true,
    "first_red": [
-    "tests/test_results.py::test_summary_matches_draws"
+    "tests\\test_results.py::test_summary_matches_draws"
    ],
    "pytest": "1 failed, 32 passed"
   },
@@ -256,7 +256,7 @@
    "what": "冻结后改过规则也照考",
    "caught": true,
    "first_red": [
-    "tests/test_exam_rehearsal.py::test_exam_refuses_changed_rules"
+    "tests\\test_exam_rehearsal.py::test_exam_refuses_changed_rules"
    ],
    "pytest": "1 failed, 24 passed"
   },
@@ -265,7 +265,7 @@
    "what": "不单看「绿灯不够」",
    "caught": true,
    "first_red": [
-    "tests/test_exam_rehearsal.py::test_verdict_follows_the_written_line"
+    "tests\\test_exam_rehearsal.py::test_verdict_follows_the_written_line"
    ],
    "pytest": "1 failed, 25 passed"
   }

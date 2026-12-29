@@ -76,6 +76,12 @@ def template(card):
     return f'{head}{body}。建议：{advice(card)}。'
 
 
+def with_place(card, text):
+    """文字里没写清是哪个方向，就由程序在前面补上。"""
+    spot, period = where(card)
+    return text if squeeze(spot) in squeeze(text) else f'{spot}，{period}。{text}'
+
+
 def squeeze(s):
     return re.sub(r'\s+', '', s)
 

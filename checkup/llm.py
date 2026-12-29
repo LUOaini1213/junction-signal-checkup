@@ -67,7 +67,7 @@ def explain(card, call=call):
               f'建议：{words.advice(card)}\n事实短语：\n{facts}\n')
     schema = {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text']}
     try:
-        text = str(call(prompt, schema)['text']).strip()
+        text = words.with_place(card, str(call(prompt, schema)['text']).strip())
     except (OSError, ValueError, KeyError) as e:
         return words.template(card), 'template', [f'模型没有给出可用的回答：{type(e).__name__}']
     bad = words.check(text, card)

@@ -7,7 +7,7 @@ import json
 
 import exam
 from common import RESULTS, ROOT, save
-from checkup import tools
+from checkup import tools, words
 
 Q = ROOT / 'data' / 'questions'
 SETS = {'gemma': 'gemma3:4b 写的', 'hand': 'AI 助手写的'}
@@ -41,9 +41,12 @@ def main():
     save(RESULTS / 'explain_dev_summary.json', {'n': len(rows), 'model': n, 'template': len(rows) - n,
                                                 'why': [r['problems'][:-1] for r in rows if r['by'] != 'model']})
     said, qa, seen = {r['id']: r for r in rows}, {'answer': [], 'ask': [], 'decline': []}, set()
-    for r in answers:
+    for r in sorted(answers, key=lambda r: not r['id'].startswith('hand')):
         a, w = r['model_checked'], r['model_raw']
         how = f"大模型填的表：想做什么 {w['intent']}，路口 {w['junction']}，时段 {w['period']}，方向 {w['direction']}。"
+        if a['action'] == 'ask' and (a['junction'] is None and w['junction'] not in ('none', 'unknown')
+                                     or a['period'] is None and w['period'] not in ('none', 'unknown')):
+            how += '原话没说的路口或时段，模型自己补了一个，程序把它去掉再反问。'
         if a['action'] != 'answer':
             qa[a['action']].append({'question': r['question'], 'answer': a['say'], 'how': how})
             continue
@@ -53,10 +56,17 @@ def main():
         t = said.get(f"{c['id']}|0.2")
         if t and c['id'] not in seen:
             seen.add(c['id'])
-            who = '说明由大模型写，数字全部核对通过。' if t['by'] == 'model' else '大模型写的说明没通过核对，换成了固定模板。'
-            qa['answer'].append({'question': r['question'], 'answer': t['text'],
-                                 'how': how + f"程序核对后用的工具：{tools.NAMES[a['tool']]}，假设 20% 的车开着导航。" + who})
-    pick = qa['answer'][:4] + qa['ask'][:1] + qa['decline'][:1]
+            full = words.with_place(c, t['text'])
+            added = '，方向由程序补在前面' if full != t['text'] else ''
+            who = f'说明由大模型写{added}，数字全部核对通过。' if t['by'] == 'model' else '大模型写的说明没通过核对，换成了固定模板。'
+            qa['answer'].append((c['verdict'], {
+                'question': r['question'], 'answer': full,
+                'how': how + f"程序核对后用的工具：{tools.NAMES[a['tool']]}，假设 20% 的车开着导航。" + who}))
+    # 每种结论先各挑一条，别全是同一种
+    first = [next((x for v, x in qa['answer'] if v == k), None) for k in ('short', 'spare', 'few', 'unsure')]
+    first = [x for x in first if x]
+    first += [x for _, x in qa['answer'] if x not in first]
+    pick = first[:4] + qa['ask'][:1] + qa['decline'][:1]
     save(RESULTS / 'qa_examples.json', pick)
     print('说明', len(rows), '条，一次通过', n, '；网页问答', len(pick), '条；', out['total'], out['hand_first_prompt'])
 
