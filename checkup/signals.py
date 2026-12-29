@@ -112,7 +112,11 @@ def lankershim(report_dir, p):
 
 
 def read_change_log(path):
-    """亚特兰大官方变灯记录。单位 0.1 秒，三列一组：绿灯、黄灯、红灯开始。缺头缺尾的行丢掉。"""
+    """亚特兰大官方变灯记录。单位 0.1 秒，三列一组：绿灯、黄灯、红灯开始。
+
+    记录开头就已经是绿灯的，第一行没有绿灯开始，当作开头之前就亮了；最后一行没记完的丢掉；
+    个别行绿灯开始和黄灯开始是同一个数（绿灯 0 秒），是记录本身的错，也丢掉。
+    """
     d = pd.read_csv(path, sep='\t', dtype=str, encoding='ascii')
     d.columns = [c.strip() for c in d.columns]
     out = {}
@@ -120,43 +124,49 @@ def read_change_log(path):
         cols = [f'{x}_{name}' for x in ('BG', 'BY', 'BR')]
         if not set(cols) <= set(d.columns):
             continue
-        q = d[cols].apply(lambda s: pd.to_numeric(s.str.strip(), errors='coerce')).dropna() / 10.0
+        q = d[cols].apply(lambda s: pd.to_numeric(s.str.strip(), errors='coerce')) / 10.0
         q.columns = ['green', 'end', 'yellow_end']
-        if not ((q.green < q.end) & (q.end <= q.yellow_end)).all():
+        q = q.dropna(subset=['end', 'yellow_end']).reset_index(drop=True)
+        if len(q) and np.isnan(q.green[0]):
+            q.loc[0, 'green'] = -1.0
+        q = q.dropna()
+        if not ((q.green <= q.end) & (q.end <= q.yellow_end)).all() or not q.green.is_monotonic_increasing:
             raise ValueError(f'变灯先后不对：{path}')
-        out[move] = q.reset_index(drop=True)
+        out[move] = q[q.green < q.end].reset_index(drop=True)
     if 'T' not in out:
         raise ValueError(f'没有直行绿灯：{path}')
     return out
 
 
-def left_may_use_through(cross, own, through, need=0.2):
+def crossing_in(cross, s):
+    """每个过线时刻是不是在这张绿灯表的绿灯或黄灯里。"""
+    return np.array([((s.green <= t) & (t <= s.yellow_end + C.AFTER_YELLOW)).any() for t in cross], dtype=bool)
+
+
+def left_may_use_through(only_through, need=0.2):
     """左转车有两成以上在直行绿灯里（专用绿灯以外）过线，就算直行绿灯时也能左转。"""
-    if len(cross) == 0:
-        return False
-    in_own = np.array([((own.green <= t) & (t <= own.yellow_end + C.AFTER_YELLOW)).any() for t in cross])
-    in_thr = np.array([((through.green <= t) & (t <= through.yellow_end + C.AFTER_YELLOW)).any() for t in cross])
-    return bool((in_thr & ~in_own).mean() >= need)
+    return bool(len(only_through) and np.mean(only_through) >= need)
 
 
 def peachtree(log_dir, p):
-    rows, notes = [], {}
-    for part, per in enumerate(C.CITIES['peachtree']['periods'].values()):
-        pid = list(C.CITIES['peachtree']['periods'])[part]
-        for jid, j in C.CITIES['peachtree']['junctions'].items():
-            for direction in ('NB', 'SB', 'EB', 'WB'):
+    """两个时段的变灯记录。左转能不能借用直行绿灯是路口本身的规矩，所以两个时段合起来判断一次。"""
+    info, rows, notes = C.CITIES['peachtree'], [], {}
+    for jid, j in info['junctions'].items():
+        for direction in ('NB', 'SB', 'EB', 'WB'):
+            logs, borrow = [], []
+            for pid, per in info['periods'].items():
                 log = read_change_log(log_dir / f"Peachtree_{j['report']}_{direction}_{per['file']}.txt")
-                thr = log['T']
-                left, how = thr, '跟直行绿灯走'
+                logs.append(log)
                 if 'L' in log:
                     x = p[(p.junction == jid) & (p.direction == direction) & (p.move == 'L')
                           & (p.period == pid)].cross.dropna().values
-                    if left_may_use_through(x, log['L'], thr):
-                        left, how = pd.concat([log['L'], thr]), '专用绿灯加直行绿灯'
-                    else:
-                        left, how = log['L'], '只用专用绿灯'
-                notes[f'{pid}|{jid}|{direction}'] = how
-                for move, s in (('T', thr), ('L', left)):
+                    borrow += list(crossing_in(x, log['T']) & ~crossing_in(x, log['L']))
+            both = left_may_use_through(borrow)
+            how = '跟直行绿灯走' if 'L' not in logs[0] else '专用绿灯加直行绿灯' if both else '只用专用绿灯'
+            notes[f'{jid}|{direction}'] = how
+            for part, log in enumerate(logs):
+                left = log['T'] if 'L' not in log else pd.concat([log['L'], log['T']]) if both else log['L']
+                for move, s in (('T', log['T']), ('L', left)):
                     m = merge_green(s, gap=10.0 if move == 'L' else 1.0)
                     m.insert(0, 'move', move)
                     m.insert(0, 'direction', direction)
