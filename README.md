@@ -1,7 +1,7 @@
 # 路口配时体检单
 
 用美国两条路的公开录像数据，做了一个给信号工程师用的小工具：地图软件只看得到一部分开着导航的车，**看到多少辆车，才敢说某个方向绿灯不够？**
-在洛杉矶的数据上（规则就在这里定），把车随手抽掉、只留 2% 到 30%：它没说错过，但只在 19% 的时候开口，其余都说「车太少」或「说不准」。另一座城市的考试还没有跑。
+在洛杉矶的数据上（规则就在这里定），把车随手抽掉、只留 2% 到 30%：它没说错过，但只在 19% 的时候开口，其余都说「车太少」或「说不准」。另一座城市的考试结果见下面。
 最大的局限：数据是 2005 和 2006 年美国的短录像，每处只有 15 到 32 分钟；「标准答案」是同一套规则用全部车辆算出来的，不是工程师在现场的判断。
 
 双击 [index.html](index.html) 就能打开，不用联网，手机上也能看。
@@ -37,9 +37,32 @@
 - **简单办法在真实方向上不输**：「满 15 辆才说」同样没说错，开口还更多（31% 比 19%）。但是把真实的周期重新拼成「差一个周期才够格」的时段（合成的），它最坏会错说 58%，按周期算最坏是 4.8%。所以洛杉矶分不出胜负，由另一座城市决定推荐哪个，办法事先写死在 [设计稿](docs/design.md) 里。
 - 多攒几天也不管用。把同样的周期重新拼成 2 天、4 天、8 天（合成的），「绿灯不够」并没有更容易说出来：没过去的车每轮只有几辆，看到的车少，每天都会漏掉它们。见 `results/more_days.json`。
 
-## 在亚特兰大的考试
+## 在亚特兰大的考试（只跑了一次）
 
-**还没有考。** 规则冻结以后，由另一个人在亚特兰大 Peachtree 街的数据上只跑一次。及格线：说错不超过开口次数的 5%。
+规则冻结以后，由另一个人在 Peachtree 街跑了一次。18 个能判断的方向和时段，标准答案是：0 个绿灯不够，9 个有空，9 个说不准。
+
+按事先写好的及格线（说错不超过开口次数的 5%）：按周期算 **及格**。推荐：满 15 辆才说（说错没有超线，开口更多）。
+
+| 办法 | 说对 | 说错 | 没给建议 | 开口的比例 | 说错占开口的比例 |
+|---|---|---|---|---|---|
+| 按周期算 | 492 | 9 | 17,499 | 3% | 1.8% |
+| 满 15 辆才说 | 936 | 49 | 17,015 | 5% | 5.0% |
+| 不管车多少都给建议 | 8,172 | 8,091 | 1,737 | 90% | 49.8% |
+| 谁停得最久就给谁 | 0 | 7,741 | 259 | 97% | 100.0% |
+
+「谁停得最久就给谁」每个路口每次只说一句，所以总数不同。同一批车反复抽，这些次数不是互相独立的证据。
+
+分开看按周期算：说「绿灯不够」0 次，错 0 次；说「绿灯有空」501 次，错 9 次。把方向整组重抽，说错比例的 95% 范围是 0.0% 到 75.0%。
+
+| 看得到的车 | 开口的比例 | 说错占开口的比例 |
+|---|---|---|
+| 2% | 0% | 没开过口 |
+| 5% | 0% | 0.0% |
+| 10% | 1% | 0.0% |
+| 20% | 4% | 0.0% |
+| 30% | 9% | 2.9% |
+
+只用轨迹推算绿灯开始时刻：和官方记录比，84 次平均差 1.95 秒，11 次推不出来。
 
 ## 只看车，能不能猜出绿灯几点亮
 
@@ -51,7 +74,7 @@
 
 开发时试了 64 道题（40 道由另一个本机模型 gemma3:4b 写，24 道由 AI 助手写）：关键词规则答对 63 道，大模型加程序核对 62 道，只用大模型 49 道。这些题在改规则和提示词的时候都看过，不能当成绩。大模型单独用常把方向填反、替人补上没说的时段，所以路口、时段、方向都由程序再对一遍原话。**到这一步，大模型没有比关键词规则强**：路口和时段就那么几个，规则已经够用。最后推荐哪个，看封存的新题。
 让它写 36 条说明，36 条一次通过核对。不过写出来的和固定模板差不多，这一步其实不用大模型也行。
-封存的新题还没有考。
+封存的 40 道新题只答一次：大模型加程序核对 23 道，关键词规则 25 道。推荐：关键词规则。
 
 三个工具（查路口、看原因、写体检单）也做成了 MCP 服务，可以接到别的助手上：`python mcp_server.py`，走标准输入输出。配套说明在 [skills/junction-signal-checkup/SKILL.md](skills/junction-signal-checkup/SKILL.md)。
 
@@ -88,6 +111,6 @@ Map apps see only some of the cars. This tool answers one question for traffic s
 
 The unit of evidence is the signal cycle, not the car, because cars in one queue wait at the same red light. With about 9 cycles in 15 minutes, the tool says "not enough green" only after seeing left-behind cars in 3 different cycles, and "green to spare" only after seeing free-flowing cars in 8 of 9 cycles. Otherwise it says "too few cars, leave it".
 
-Rules were set on Lankershim Boulevard, Los Angeles (NGSIM, 2005). There, over 2% to 30% simulated tracking, it was never wrong but spoke only 19% of the time; a simple "wait for 15 cars" rule was also never wrong and spoke more (31%), but failed a synthetic worst-case test. The one-time test on Peachtree Street, Atlanta has not been run yet. The truth labels come from the same rules applied to all cars, not from an engineer. A local language model only turns a Chinese question into one of three tool calls and writes a short note; code checks every number. The tools are also available as an MCP server.
+Rules were set on Lankershim Boulevard, Los Angeles (NGSIM, 2005). There, over 2% to 30% simulated tracking, it was never wrong but spoke only 19% of the time; a simple "wait for 15 cars" rule was also never wrong and spoke more (31%), but failed a synthetic worst-case test. In the one-time test on Peachtree Street, Atlanta it was wrong in 1.8% of the times it spoke, and spoke 3% of the time. The truth labels come from the same rules applied to all cars, not from an engineer. A local language model only turns a Chinese question into one of three tool calls and writes a short note; code checks every number. The tools are also available as an MCP server.
 
 Data: U.S. DOT NGSIM, CC BY-SA 3.0. Code: MIT.

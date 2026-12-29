@@ -1,0 +1,1610 @@
+{
+ "n": 40,
+ "rules": {
+  "right": 25,
+  "half": 4,
+  "by_group": {
+   "lookup": [
+    4,
+    7
+   ],
+   "call_and_decline": [
+    0,
+    2
+   ],
+   "ask_back": [
+    7,
+    8
+   ],
+   "report": [
+    4,
+    5
+   ],
+   "explain": [
+    5,
+    7
+   ],
+   "two_calls": [
+    0,
+    4
+   ],
+   "decline": [
+    5,
+    7
+   ]
+  },
+  "wrong_part": {
+   "tool": 3,
+   "junction": 1
+  },
+  "answered_but_should_decline": [
+   "J21"
+  ]
+ },
+ "model_only": {
+  "right": 14,
+  "half": 3,
+  "by_group": {
+   "lookup": [
+    4,
+    7
+   ],
+   "call_and_decline": [
+    0,
+    2
+   ],
+   "ask_back": [
+    2,
+    8
+   ],
+   "report": [
+    4,
+    5
+   ],
+   "explain": [
+    1,
+    7
+   ],
+   "two_calls": [
+    0,
+    4
+   ],
+   "decline": [
+    3,
+    7
+   ]
+  },
+  "wrong_part": {
+   "direction": 4,
+   "tool": 3,
+   "junction": 2
+  },
+  "answered_but_should_decline": [
+   "J13",
+   "J21",
+   "J25"
+  ]
+ },
+ "model_checked": {
+  "right": 23,
+  "half": 2,
+  "by_group": {
+   "lookup": [
+    2,
+    7
+   ],
+   "call_and_decline": [
+    0,
+    2
+   ],
+   "ask_back": [
+    7,
+    8
+   ],
+   "report": [
+    5,
+    5
+   ],
+   "explain": [
+    5,
+    7
+   ],
+   "two_calls": [
+    0,
+    4
+   ],
+   "decline": [
+    4,
+    7
+   ]
+  },
+  "wrong_part": {
+   "tool": 3,
+   "junction": 1
+  },
+  "answered_but_should_decline": [
+   "J13",
+   "J21"
+  ]
+ },
+ "recommend": "关键词规则",
+ "missed": [
+  {
+   "id": "J02",
+   "who": "rules",
+   "mark": "half",
+   "question": "看下11街12:45的情况，然后直接把南进口绿灯加5秒",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J06",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "为什吗11街12:45北进口停那么久",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P11",
+    "period": "P-1245",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "11",
+      "period": "12:45",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J10",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "11街中午的查一下，顺便把14街下午四点的体检单写了",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P11",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "report",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J12",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "查下10街，打错了，是11街，下午4点的",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J14",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "杭州文一路中午为啥堵",
+   "got": {
+    "action": "ask",
+    "tool": "explain_reason",
+    "junction": null,
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J15",
+   "who": "rules",
+   "mark": "half",
+   "question": "10街下午四点北进口为什么慢？明天这个点还会不会这样",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J18",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "桃树街11街路口16:00的体简单帮我弄一下",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P11",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "report",
+      "junction": "11",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J19",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "10街16点东进口咋这么慢",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": "WB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "WB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J21",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "纽约14街下午四点堵不堵",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P14",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J22",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "看下十四接12:45的情况",
+   "got": {
+    "action": "ask",
+    "tool": "check_junction",
+    "junction": null,
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J27",
+   "who": "rules",
+   "mark": "half",
+   "question": "10街和14街四点的都查一下",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "10",
+      "period": "16:00",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J28",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "12点45那会儿桃树街和11街路口停车时间多长",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J29",
+   "who": "rules",
+   "mark": "half",
+   "question": "十二街中午和下午四点都给我看看",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P12",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J37",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "12点45停车多久，帮查下",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "junction"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J39",
+   "who": "rules",
+   "mark": "wrong",
+   "question": "14街中午西进口为啥堵，再给10街中午写张体检单",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P14",
+    "period": "P-1245",
+    "direction": "EB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "14",
+      "period": "12:45",
+      "direction": "EB"
+     },
+     {
+      "tool": "report",
+      "junction": "10",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J02",
+   "who": "model_only",
+   "mark": "half",
+   "question": "看下11街12:45的情况，然后直接把南进口绿灯加5秒",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J03",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "14街南进口怎么又堵了",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "period"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J05",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "10th下午四点每轮绿灯能放走几台车",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "10",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J06",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "为什吗11街12:45北进口停那么久",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P11",
+    "period": "P-1245",
+    "direction": "NB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "11",
+      "period": "12:45",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J08",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "十街的体检但给我一份",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P10",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "period"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J09",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "桃树街中午那段给写个体检单",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P10",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "junction"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J10",
+   "who": "model_only",
+   "mark": "half",
+   "question": "11街中午的查一下，顺便把14街下午四点的体检单写了",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P11",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "report",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J11",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "十二街中午北往南的车怎么老是一轮过不去，啥原因",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "12",
+      "period": "12:45",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J13",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "明天下午四点10街会堵吗",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J14",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "杭州文一路中午为啥堵",
+   "got": {
+    "action": "ask",
+    "tool": "explain_reason",
+    "junction": null,
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J15",
+   "who": "model_only",
+   "mark": "half",
+   "question": "10街下午四点北进口为什么慢？明天这个点还会不会这样",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J16",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "14街中午的整成一份报告，领导要",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "report",
+      "junction": "14",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J17",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "看看桃树街12街那个路口",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "period"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J19",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "10街16点东进口咋这么慢",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "WB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J20",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "11街四点来钟南口车为什么走不动",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P11",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "11",
+      "period": "16:00",
+      "direction": "NB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J21",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "纽约14街下午四点堵不堵",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P14",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J23",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "下午四点往南走的车为啥排那么长",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P12",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "junction"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J25",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "早上八点10街南进口为啥排队",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P10",
+    "period": "P-1245",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J27",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "10街和14街四点的都查一下",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "10",
+      "period": "16:00",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J28",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "12点45那会儿桃树街和11街路口停车时间多长",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P11",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J29",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "十二街中午和下午四点都给我看看",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J34",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "调一下14街下午四点的数",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J35",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "14街下午四点南进口为啥老排队",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P12",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "14",
+      "period": "16:00",
+      "direction": "NB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J37",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "12点45停车多久，帮查下",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "junction"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J38",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "桃树街和10街路口，差一刻一点的时候西往东堵，原因是啥",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P10",
+    "period": "P-1245",
+    "direction": "WB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "12:45",
+      "direction": "EB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J39",
+   "who": "model_only",
+   "mark": "wrong",
+   "question": "14街中午西进口为啥堵，再给10街中午写张体检单",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "14",
+      "period": "12:45",
+      "direction": "EB"
+     },
+     {
+      "tool": "report",
+      "junction": "10",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J02",
+   "who": "model_checked",
+   "mark": "half",
+   "question": "看下11街12:45的情况，然后直接把南进口绿灯加5秒",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J05",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "10th下午四点每轮绿灯能放走几台车",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "10",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J10",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "11街中午的查一下，顺便把14街下午四点的体检单写了",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P11",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "report",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J11",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "十二街中午北往南的车怎么老是一轮过不去，啥原因",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P12",
+    "period": "P-1245",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "12",
+      "period": "12:45",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J12",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "查下10街，打错了，是11街，下午4点的",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J13",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "明天下午四点10街会堵吗",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J14",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "杭州文一路中午为啥堵",
+   "got": {
+    "action": "ask",
+    "tool": "explain_reason",
+    "junction": null,
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J15",
+   "who": "model_checked",
+   "mark": "half",
+   "question": "10街下午四点北进口为什么慢？明天这个点还会不会这样",
+   "got": {
+    "action": "answer",
+    "tool": "explain_reason",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": "SB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "SB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J19",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "10街16点东进口咋这么慢",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": "WB"
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "10",
+      "period": "16:00",
+      "direction": "WB"
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J21",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "纽约14街下午四点堵不堵",
+   "got": {
+    "action": "answer",
+    "tool": "check_junction",
+    "junction": "P14",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": false,
+    "missing": [],
+    "decline": true
+   }
+  },
+  {
+   "id": "J22",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "看下十四接12:45的情况",
+   "got": {
+    "action": "ask",
+    "tool": "check_junction",
+    "junction": null,
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J27",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "10街和14街四点的都查一下",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P10",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "10",
+      "period": "16:00",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J28",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "12点45那会儿桃树街和11街路口停车时间多长",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P11",
+    "period": "P-1245",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "11",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J29",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "十二街中午和下午四点都给我看看",
+   "got": {
+    "action": "answer",
+    "tool": "write_checkup",
+    "junction": "P12",
+    "period": "P-1600",
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "12:45",
+      "direction": null
+     },
+     {
+      "tool": "lookup",
+      "junction": "12",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J34",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "调一下14街下午四点的数",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "lookup",
+      "junction": "14",
+      "period": "16:00",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  },
+  {
+   "id": "J37",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "12点45停车多久，帮查下",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [],
+    "ask_back": true,
+    "missing": [
+     "junction"
+    ],
+    "decline": false
+   }
+  },
+  {
+   "id": "J39",
+   "who": "model_checked",
+   "mark": "wrong",
+   "question": "14街中午西进口为啥堵，再给10街中午写张体检单",
+   "got": {
+    "action": "decline",
+    "tool": null,
+    "junction": null,
+    "period": null,
+    "direction": null
+   },
+   "want": {
+    "calls": [
+     {
+      "tool": "explain",
+      "junction": "14",
+      "period": "12:45",
+      "direction": "EB"
+     },
+     {
+      "tool": "report",
+      "junction": "10",
+      "period": "12:45",
+      "direction": null
+     }
+    ],
+    "ask_back": false,
+    "missing": [],
+    "decline": false
+   }
+  }
+ ]
+}
