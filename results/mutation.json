@@ -247,7 +247,7 @@
    "what": "对照办法的对错算反",
    "caught": true,
    "first_red": [
-    "tests\\test_results.py::test_summary_matches_draws"
+    "tests/test_results.py::test_summary_matches_draws"
    ],
    "pytest": "1 failed, 32 passed"
   },
@@ -256,7 +256,7 @@
    "what": "冻结后改过规则也照考",
    "caught": true,
    "first_red": [
-    "tests\\test_exam_rehearsal.py::test_exam_refuses_changed_rules"
+    "tests/test_exam_rehearsal.py::test_exam_refuses_changed_rules"
    ],
    "pytest": "1 failed, 24 passed"
   },
@@ -265,7 +265,7 @@
    "what": "不单看「绿灯不够」",
    "caught": true,
    "first_red": [
-    "tests\\test_exam_rehearsal.py::test_verdict_follows_the_written_line"
+    "tests/test_exam_rehearsal.py::test_verdict_follows_the_written_line"
    ],
    "pytest": "1 failed, 25 passed"
   }
